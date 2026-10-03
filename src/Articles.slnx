@@ -21,4 +21,7 @@
     <Project Path="Services/Submission/Submission.Domain/Submission.Domain.csproj" Id="fc4c46f1-0d6b-4c24-a681-3c2bc127c774" />
     <Project Path="Services/Submission/Submission.Persistence/Submission.Persistence.csproj" Id="3bcf6cb4-b1b0-4450-93e9-ebf27f98880b" />
   </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
 </Solution>

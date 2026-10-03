@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 namespace Blocks.EntityFramework.EntityConfigurations;
 
 public abstract class EntityConfiguration<T> : IEntityTypeConfiguration<T>
-    where T : class, IEntity
+    where T : class, IEntity<int>
 {
     public virtual void Configure(EntityTypeBuilder<T> builder)
     {

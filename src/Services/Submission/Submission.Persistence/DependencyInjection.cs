@@ -21,8 +21,9 @@ public static class DependencyInjection
         });
 
         services.AddScoped(typeof(Repository<>));
+
         services.AddScoped(typeof(ArticleRepository));
-        services.AddScoped<CachedRepository<SubmissionDbContext, AssetTypeDefinition, AssetType>>();
+        services.AddScoped< AssetTypeRepository > ();
 
         return services;
     }
