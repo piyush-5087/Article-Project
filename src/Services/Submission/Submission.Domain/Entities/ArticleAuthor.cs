@@ -1,0 +1,11 @@
+﻿using Articles.Abstractions.Enums;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Submission.Domain.Entities;
+
+public class ArticleAuthor : ArticleActor
+{
+    public HashSet<ContributionArea> ContributionAreas { get; init; } = null!;
+}   
