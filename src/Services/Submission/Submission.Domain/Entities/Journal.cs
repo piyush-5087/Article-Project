@@ -2,9 +2,9 @@
 
 namespace Submission.Domain.Entities
 {
-    public partial class Journal: Entity<int>
+    public partial class Journal: IEntity
     {
-        //public int Id { get; set; }
+        public int Id { get; set; }
         public string Name { get; set; }
         public string Abbreviation { get; set; }
 

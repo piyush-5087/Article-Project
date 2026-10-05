@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Submission.Domain.ValueObjects;
 
-public class AssetName:StringValueObject
+public class AssetName : StringValueObject
 {
 
     private AssetName(string value)

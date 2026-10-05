@@ -22,7 +22,7 @@ public partial class Asset
         };
     }
 
-    public File CreateFile(FileMetadata fileMetadata, AssetTypeDefinition assetType, IArticleAction<ArticleActionType> action)
+    public File CreateFile(FileMetadata fileMetadata, AssetTypeDefinition assetType)
     {
         File = File.CreateFile(fileMetadata, this, assetType);
         //State = AssetState.Uploaded;

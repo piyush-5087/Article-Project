@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Submission.Domain.Entities;
 
-public partial class  Asset : Entity<int>
+public partial class  Asset : Entity
 {
     public AssetName Name { get; private set; } = null!;
     public AssetType Type { get; private set; }

@@ -14,7 +14,7 @@ public static class CreateArticleEndpoint
             return Results.Created($"api/articles/{response.Id}", response);
         })
         
-        .RequireAuthorization(policy => policy.RequireRole(Role.Author))
+        .RequireAuthorization(policy => policy.RequireRole(Role.AUT))
         .WithName("CreateArticle")
         .WithTags("Articles")
         .Produces(StatusCodes.Status201Created)

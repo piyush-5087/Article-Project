@@ -3,9 +3,9 @@ using Submission.Domain.ValueObjects;
 
 namespace Submission.Domain.Entities;
 
-public class Person: Entity<int>
+public class Person: IEntity
 {
-    //public int Id { get; init; }
+    public int Id { get; init; }
     public required string FirstName { get; init; }
     public required string LastName { get; init; }
     public string FullName => FirstName + " " + LastName;

@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace Submission.Domain.ValueObjects;
 
-public class EmailAddress:StringValueObject
+public class EmailAddress : StringValueObject
 {
     private EmailAddress(string value) => this.Value = value;
 

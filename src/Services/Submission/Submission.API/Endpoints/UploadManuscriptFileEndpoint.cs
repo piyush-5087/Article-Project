@@ -4,7 +4,6 @@ using Articles.Security;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using Submission.Application.Features.UploadFile;
-using Submission.Application.Features.UploadFiles;
 
 namespace Submission.API.Endpoints;
 
@@ -18,7 +17,7 @@ public static class UploadManuscriptFileEndpoint
                 var response = await sender.Send(command with { ArticleId = articleId });
                 return Results.Created($"/api/articles/{articleId}/assets/{response.Id}:download", response);
             })
-        .RequireRoleAuthorization(Role.Author)
+        .RequireRoleAuthorization(Role.AUT)
         .WithName("UploadManuscript")
         .WithTags("Assets")
         .Produces<IdResponse>(StatusCodes.Status201Created)

@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Submission.Domain.ValueObjects;
 
-public class FileName:StringValueObject
+public class FileName : StringValueObject
 {
 
     private FileName(string value)
@@ -15,9 +15,9 @@ public class FileName:StringValueObject
         Value = value;
     }
 
-    public static FileName From(Asset asset, FileExtension extension)
+    public static FileName FromAsset(Asset asset, FileExtension extension)
     {
-        var assetName = asset.Name.Value.Replace("'", "").Replace(" ", "-");
+        var assetName = asset.Name.Value;
         return new FileName($"{assetName}.{extension}");
     }
 }
