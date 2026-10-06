@@ -15,6 +15,12 @@
     <Project Path="Modules/FileStorage/FileStorage.MongoGridFS/FileStorage.MongoGridFS.csproj" Id="ba3b785c-6832-4324-9329-1e11d80ee719" />
   </Folder>
   <Folder Name="/Services/" />
+  <Folder Name="/Services/Auth/">
+    <Project Path="Services/Auth/Auth.API/Auth.API.csproj" Id="1888ab8e-c759-47bb-9ad4-dd19ff626576" />
+    <Project Path="services/Auth/Auth.Application/Auth.Application.csproj" Id="d45b6aa1-a0ab-4098-9dec-9e4322240924" />
+    <Project Path="services/Auth/Auth.Domain/Auth.Domain.csproj" Id="a9d32e34-dbb5-43ad-892b-e7953f23cc00" />
+    <Project Path="services/Auth/Auth.Persistence/Auth.Persistence.csproj" Id="41473cd7-7099-49e8-a714-4e9a4bc6fc4a" />
+  </Folder>
   <Folder Name="/Services/Submission/">
     <Project Path="Services/Submission/Submission.API/Submission.API.csproj" Id="ade256fb-7e66-41c7-b8d6-1e3c9e72205b" />
     <Project Path="Services/Submission/Submission.Application/Submission.Application.csproj" Id="a31560cf-59ba-4510-a321-a8b3737bea46" />
