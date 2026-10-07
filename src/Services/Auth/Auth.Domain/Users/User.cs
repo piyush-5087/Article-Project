@@ -9,7 +9,7 @@ using System.Text;
 
 namespace Auth.Domain.Users;
 
-public class User:IdentityUser<int>, IEntity
+public partial class User:IdentityUser<int>, IEntity
 {
     public required string FirstName {  get; set; }
     public required string LastName {  get; set; }
