@@ -17,7 +17,7 @@ public partial class File
 
         var file = new File()
         {
-            Name = FileName.From(asset, extension),
+            Name = FileName.FromAsset(asset, extension),
             Extension = extension,
             OriginalName = fileName,
             Size = fileMetadata.FileSize,

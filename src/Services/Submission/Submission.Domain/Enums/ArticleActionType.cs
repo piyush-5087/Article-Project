@@ -9,7 +9,7 @@ public enum ArticleActionType
     Create,
     CreateAuthor,
     AssignAuthor,
-    UploadAsset,
+    Upload,
     Submit,
     Approve,
     Reject

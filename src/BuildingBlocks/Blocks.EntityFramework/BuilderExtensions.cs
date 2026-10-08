@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using System.Text.Json;
 
@@ -31,4 +32,8 @@ public static class BuilderExtensions
             v => deserializeFunc(v)
             );
     }
+
+
+    public static PropertyBuilder<TProperty> HasColumnNameAsProperty<TProperty>(this PropertyBuilder<TProperty> builder)
+        => builder.HasColumnName(builder.Metadata.PropertyInfo?.Name);
 }
