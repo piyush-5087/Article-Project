@@ -1,6 +1,33 @@
+using Auth.API;
+using Auth.Application;
+using Auth.Persistence;
+using FastEndpoints.Swagger;
+
+
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.ConfigureApiOptions(builder.Configuration);
+
+#region Add services
+
+builder.Services
+    .AddApiServices(builder.Configuration)
+    .AddApplicationServices(builder.Configuration)
+    .AddPersistenceServices(builder.Configuration);
+
+#endregion
+
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+#region Use
+
+app
+    .UseHttpsRedirection()
+    .UseRouting()
+    .UseFastEndpoints()
+    .UseSwaggerGen();
+
+#endregion
+
 
 app.Run();

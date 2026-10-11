@@ -9,6 +9,9 @@
 		<FrameworkReference Include="Microsoft.AspnetCore.App" />
 	</ItemGroup>
 	<ItemGroup>
+	  <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.12" />
+	</ItemGroup>
+	<ItemGroup>
 	  <ProjectReference Include="..\Article.Abstractions\Articles.Abstractions.csproj" />
 	</ItemGroup>
 
