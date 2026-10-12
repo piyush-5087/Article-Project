@@ -9,6 +9,7 @@
     <Project Path="BuildingBlocks/Blocks.Exceptions/Blocks.Exceptions.csproj" Id="9ee14161-8107-4ca0-82f0-707035d7e25b" />
     <Project Path="BuildingBlocks/Blocks.Http.Abstractions/Blocks.Http.Abstractions.csproj" Id="e9327eaa-fd74-4248-af8f-a6c038ef12bc" />
     <Project Path="BuildingBlocks/Blocks.MediatR/Blocks.MediatR.csproj" Id="aae7cb8b-d262-4508-90b5-ad0a9d778a73" />
+    <Project Path="BuildingBlocks/Blocks.Redis/Blocks.Redis.csproj" Id="c21c7ae4-f99b-4ab2-b97a-f5c4edb12b93" />
   </Folder>
   <Folder Name="/Modules/" />
   <Folder Name="/Modules/EmailService/">
@@ -25,6 +26,11 @@
     <Project Path="services/Auth/Auth.Application/Auth.Application.csproj" Id="d45b6aa1-a0ab-4098-9dec-9e4322240924" />
     <Project Path="services/Auth/Auth.Domain/Auth.Domain.csproj" Id="a9d32e34-dbb5-43ad-892b-e7953f23cc00" />
     <Project Path="services/Auth/Auth.Persistence/Auth.Persistence.csproj" Id="41473cd7-7099-49e8-a714-4e9a4bc6fc4a" />
+  </Folder>
+  <Folder Name="/Services/Journals/">
+    <Project Path="services/Journals/Journals.Api/Journals.Api.csproj" Id="3fcf653c-0dc1-4b01-8e8d-479aae876ff0" />
+    <Project Path="services/Journals/Journals.Domain/Journals.Domain.csproj" Id="ee35790a-eed0-43e1-87bf-2bbfd79d916c" />
+    <Project Path="services/Journals/Journals.Persistence/Journals.Persistence.csproj" Id="d150f3aa-cb8f-4305-9e91-a0eb88da74b0" />
   </Folder>
   <Folder Name="/Services/Submission/">
     <Project Path="Services/Submission/Submission.API/Submission.API.csproj" Id="ade256fb-7e66-41c7-b8d6-1e3c9e72205b" />
