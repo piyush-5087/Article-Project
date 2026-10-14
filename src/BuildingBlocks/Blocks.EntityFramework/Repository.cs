@@ -1,7 +1,7 @@
 ﻿using Blocks.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace Blocks.EntityFramework;
+namespace Blocks.EntityFrameworkCore;
 
 // ============================================================
 // 1. REPOSITORY CONTRACT

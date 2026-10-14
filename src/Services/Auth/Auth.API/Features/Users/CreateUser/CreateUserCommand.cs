@@ -1,8 +1,7 @@
 ﻿using Articles.Abstractions.Enums;
-using Auth.Domain.User.Enums;
-using Auth.Domain.Users;
 
-namespace Auth.API.Features.CreateUser
+
+namespace Auth.API.Features.Users.CreateUser
 {
     
 

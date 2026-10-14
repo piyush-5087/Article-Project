@@ -1,4 +1,5 @@
 using Auth.API;
+using Auth.API.Features.Persons;
 using Auth.Application;
 using Auth.Persistence;
 using FastEndpoints.Swagger;
@@ -25,8 +26,11 @@ app
     .UseHttpsRedirection()
     .UseRouting()
     .UseFastEndpoints()
-    .UseSwaggerGen();
+    .UseSwaggerGen()
+    ;
 
+
+app.MapGrpcService<PersonGrpcService>();    
 #endregion
 
 

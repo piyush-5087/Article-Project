@@ -1,5 +1,5 @@
 ﻿
-using Blocks.EntityFramework;
+using Blocks.EntityFrameworkCore;
 namespace Submission.Application.Features.AssignAuthor;
 
 public class AssignAuthorCommandHandler(ArticleRepository _articleRepository)

@@ -1,12 +1,8 @@
-﻿using Auth.Domain.User.Enums;
+﻿using Articles.Abstractions.Enums;
 using Blocks.Core;
 using Blocks.Domain.ValueObjects;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
-using System.Text;
 
-namespace Auth.Domain.User.ValueObjects;
+namespace Auth.Domain.Persons.ValueObjects;
 
 public class HonorificTitle:StringValueObject
 {

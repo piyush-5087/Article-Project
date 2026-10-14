@@ -1,7 +1,7 @@
 ﻿using Auth.Domain.Role;
 using Blocks.Core.Constraints;
-using Blocks.EntityFramework;
-using Blocks.EntityFramework.EntityConfigurations;
+using Blocks.EntityFrameworkCore;
+using Blocks.EntityFrameworkCore.EntityConfigurations;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;

@@ -1,4 +1,5 @@
 ﻿using Articles.Security;
+using Auth.API.Features.Persons;
 using Auth.Domain.Users;
 using Auth.Persistence;
 using Blocks.Core.Extensions;
@@ -6,6 +7,8 @@ using EmailService.Smtp;
 using FastEndpoints;
 using FastEndpoints.Swagger;
 using Microsoft.AspNetCore.Identity;
+using ProtoBuf.Grpc.Server;
+using System.IO.Compression;
 using System.Security.Claims;
 
 namespace Auth.API;
@@ -30,6 +33,13 @@ public static class DependenciesConfiguration
             .AddAuthorization();
 
         services.AddSmtpEmailService(configuration);
+
+        services.AddSingleton<GrpcTypeAdaptorConfig>();
+        services.AddCodeFirstGrpc(options =>
+        {
+            options.ResponseCompressionLevel = CompressionLevel.Fastest,
+            options.EnableDetailedErrors = true;
+        });
 
         return services;
     }

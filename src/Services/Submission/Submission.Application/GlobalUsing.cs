@@ -16,7 +16,7 @@ global using Submission.Application.Features.Shared;
 
 //Persistance
 global using Submission.Persistence.Repositories;
-global using CachedAssetRepo = Blocks.EntityFramework.CachedRepository<
+global using CachedAssetRepo = Blocks.EntityFrameworkCore.CachedRepository<
         Submission.Persistence.SubmissionDbContext,
         Submission.Domain.Entities.AssetTypeDefinition,
         Articles.Abstractions.Enums.AssetType>;

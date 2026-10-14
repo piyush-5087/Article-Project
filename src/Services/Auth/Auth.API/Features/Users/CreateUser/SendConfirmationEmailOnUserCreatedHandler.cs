@@ -6,7 +6,7 @@ using FastEndpoints;
 using Flurl;
 using Microsoft.Extensions.Options;
 
-namespace Auth.API.Features.CreateUser;
+namespace Auth.API.Features.Users.CreateUser;
 
 public class SendConfirmationEmailOnUserCreatedHandler
     (IEmailService emailService, IOptions<EmailOptions> emailOptions, IHttpContextAccessor httpContextAccessor)
@@ -29,8 +29,8 @@ public class SendConfirmationEmailOnUserCreatedHandler
 
         return new EmailMessage(
             "Your account has been created - Set your Password",
-            new Content(ContentType.Html, string.Format(ConfirmationEmail, user.FirstName, resetLink)),
+            new Content(ContentType.Html, string.Format(ConfirmationEmail, user.Person.FirstName, resetLink)),
             new EmailAddress("Articles", fromEmailAddress),
-            new List<EmailAddress> { new EmailAddress(user.FirstName, user.Email)});
+            new List<EmailAddress> { new EmailAddress(user.Person.FirstName, user.Email)});
     }
 }
