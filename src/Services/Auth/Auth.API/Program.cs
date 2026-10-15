@@ -23,6 +23,8 @@ var app = builder.Build();
 #region Use
 
 app
+    .UseSwagger()
+    .UseSwaggerUI()
     .UseHttpsRedirection()
     .UseRouting()
     .UseFastEndpoints()
