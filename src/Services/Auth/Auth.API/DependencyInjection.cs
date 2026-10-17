@@ -37,7 +37,7 @@ public static class DependenciesConfiguration
         services.AddSingleton<GrpcTypeAdaptorConfig>();
         services.AddCodeFirstGrpc(options =>
         {
-            options.ResponseCompressionLevel = CompressionLevel.Fastest,
+            options.ResponseCompressionLevel = CompressionLevel.Fastest;
             options.EnableDetailedErrors = true;
         });
 

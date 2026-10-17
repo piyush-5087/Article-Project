@@ -1,5 +1,4 @@
 ﻿using Articles.Abstractions;
-using Articles.Abstractions.Enums;
 using Blocks.Exceptions;
 using Blocks.Redis;
 using FastEndpoints;
@@ -9,6 +8,7 @@ using Mapster;
 using Journals.Domain.Journals.Events;
 using Auth.Grpc;
 using Grpc.Core;
+using Articles.Security;
 
 namespace Journals.Api.Features.Journals.Create;
 
