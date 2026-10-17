@@ -1,4 +1,4 @@
-﻿using Articles.Abstractions.Enums;
+﻿
 using Blocks.Domain.Entities;
 
 namespace Submission.Domain.Entities
@@ -10,7 +10,9 @@ namespace Submission.Domain.Entities
         public required ArticleType Type { get; set; }
         public ArticleStage Stage { get; internal set; }
         public int JournalId { get; init; }
-
+        public required virtual int SubmittedById { get; set; }
+        public virtual Person SubmittedBy { get; set; } = null!;
+        public DateTime SubmittedOn { get; set; }
         public required Journal Journal { get; init; }
 
         private readonly List<Asset> _assets = new();

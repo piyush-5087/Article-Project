@@ -13,9 +13,10 @@ public class Repository<T>
     => (_redisDb, _collection) = (redis.GetDatabase(), provider.RedisCollection<T>());
 
     public IRedisCollection<T> Collection=> _collection;
-    public T? GetByIdAsync(int id) => _collection.FindById(id.ToString());
+    public T? GetById(int id) => _collection.FindById(id.ToString());
 
-    public async Task<T?> GetById(int id) => await _collection.FindByIdAsync(id.ToString());
+    public async Task<T?> GetByIdAsync(int id) => await _collection.FindByIdAsync(id.ToString());
+    public async Task<T> GetByIdOrThrowAsync(int id) => await _collection.GetByIdOrThrowAsync(id);
     public async Task<IEnumerable<T>> GetAllAsync() => await _collection.ToListAsync();
 
     public async Task AddAsync(T entity)

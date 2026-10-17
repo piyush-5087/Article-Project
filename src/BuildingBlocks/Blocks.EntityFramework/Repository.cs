@@ -361,8 +361,8 @@ public class Repository<TContext, TEntity>
     //     _dbContext.Articles.AddAsync(article)
     //
     // --------------------------------------------------------
-    public virtual async Task<TEntity?> AddAsync(TEntity entity)
-        => (await _entity.AddAsync(entity)).Entity;
+    public virtual async Task<TEntity?> AddAsync(TEntity entity, CancellationToken ct=default)
+        => (await _entity.AddAsync(entity,ct)).Entity;
 
 
     // ========================================================

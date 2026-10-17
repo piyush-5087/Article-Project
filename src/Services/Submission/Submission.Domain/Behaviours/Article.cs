@@ -13,7 +13,7 @@ public partial class Article
         var role = isCorrespondingAuthor ? UserRoleType.CORAUT : UserRoleType.AUT;
 
         if (Actors.Exists(a => a.PersonId == author.Id && a.Role == role))
-            throw new DomainException($"Author {author.EmailAddress} is already assigned to the article.");
+            throw new DomainException($"Author {author.Email} is already assigned to the article.");
 
 
         Actors.Add(new ArticleAuthor()
@@ -54,4 +54,38 @@ public partial class Article
 
         return asset;
     }
+
+    public void Approve(Person editor)
+    {
+        Actors.Add(new ArticleActor
+        {
+            Person = editor,
+            Role = UserRoleType.REVED
+        });
+
+
+    }
+
+    public void Submit(IArticleAction<ArticleActionType> action)
+    {
+        // check if all mandatory contribution areas are covered
+        //var contributionAreas = _actors.OfType<ArticleAuthor>()
+        //    .SelectMany(author => author.ContributionAreas)
+        //    .ToHashSet();
+
+        //var missingMandatoryAreas = ContributionAreaCategories.MandatoryAreas
+        //    .Except(contributionAreas)
+        //    .ToList();
+
+        //if (missingMandatoryAreas.Count > 0)
+        //    throw new DomainException($"Cannot submit article: Missing mandatory contribution areas: {string.Join(", ", missingMandatoryAreas)}");
+
+        SubmittedById = action.CreatedById;
+        SubmittedOn = action.CreatedOn;
+        Stage = ArticleStage.Submitted;
+        // todo add an ArticleSubmitted domain event
+        //SetStage(ArticleStage.Submitted, action);
+    }
+
+   
 }

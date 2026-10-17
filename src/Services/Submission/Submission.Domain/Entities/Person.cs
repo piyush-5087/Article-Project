@@ -3,7 +3,7 @@ using Submission.Domain.ValueObjects;
 
 namespace Submission.Domain.Entities;
 
-public class Person: IEntity
+public partial class Person: IEntity
 {
     public int Id { get; init; }
     public required string FirstName { get; init; }
@@ -11,7 +11,7 @@ public class Person: IEntity
     public string FullName => FirstName + " " + LastName;
 
     public string? Title {  get; init; }
-    public required EmailAddress EmailAddress {  get; init; }
+    public required EmailAddress Email {  get; init; }
 
     public required string Affiliation {  get; init; }
     public int? UserId { get; init; }

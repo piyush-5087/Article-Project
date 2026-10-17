@@ -7,6 +7,8 @@ using Blocks.Core.Extensions;
 using Blocks.Core.Mapster;
 using FastEndpoints;
 using Microsoft.AspNetCore.Http.Json;
+using ProtoBuf.Grpc.Server;
+using System.IO.Compression;
 using System.Text.Json.Serialization;
 
 public static class DependencyInjection
@@ -34,6 +36,14 @@ public static class DependencyInjection
             .AddMapster()
             .AddAuthorization();
 
+        //server
+        services.AddCodeFirstGrpc(options =>
+        {
+            options.ResponseCompressionLevel = CompressionLevel.Fastest;
+            options.EnableDetailedErrors = true;
+        });
+
+        //client
         var grpcOptions = configuration.GetSectionByTypeName<GrpcServicesOptions>();
         services.AddCodeFirstGrpcClient<IPersonService>(grpcOptions, "Person");
 
