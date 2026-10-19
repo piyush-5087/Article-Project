@@ -1,5 +1,6 @@
 ﻿using Articles.Abstractions.Enums;
 using Blocks.Domain;
+using Submission.Domain.Events;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -63,7 +64,7 @@ public partial class Article
             Role = UserRoleType.REVED
         });
 
-
+        AddDomainEvent(new ArticleApproved(this));
     }
 
     public void Submit(IArticleAction<ArticleActionType> action)

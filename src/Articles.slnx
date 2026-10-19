@@ -6,7 +6,7 @@
     <Project Path="BuildingBlocks/Blocks.AspNetCore/Blocks.AspNetCore.csproj" Id="e284951d-dc8a-4254-8896-dd673d9e016b" />
     <Project Path="BuildingBlocks/Blocks.Core/Blocks.Core.csproj" Id="bcc365bf-6522-476e-9606-6d898814cbe2" />
     <Project Path="BuildingBlocks/Blocks.Domain/Blocks.Domain.csproj" Id="1e9a65d1-02a7-49a1-82ff-2bb9841ef31a" />
-    <Project Path="BuildingBlocks/Blocks.EntityFramework/Blocks.EntityFramework.csproj" Id="04c62186-4762-46ad-8298-241bddbec558" />
+    <Project Path="BuildingBlocks/Blocks.EntityFramework/Blocks.EntityFrameworkCore.csproj" Id="04c62186-4762-46ad-8298-241bddbec558" />
     <Project Path="BuildingBlocks/Blocks.Exceptions/Blocks.Exceptions.csproj" Id="9ee14161-8107-4ca0-82f0-707035d7e25b" />
     <Project Path="BuildingBlocks/Blocks.Http.Abstractions/Blocks.Http.Abstractions.csproj" Id="e9327eaa-fd74-4248-af8f-a6c038ef12bc" />
     <Project Path="BuildingBlocks/Blocks.MediatR/Blocks.MediatR.csproj" Id="aae7cb8b-d262-4508-90b5-ad0a9d778a73" />
@@ -32,6 +32,12 @@
     <Project Path="services/Journals/Journals.Api/Journals.Api.csproj" Id="3fcf653c-0dc1-4b01-8e8d-479aae876ff0" />
     <Project Path="services/Journals/Journals.Domain/Journals.Domain.csproj" Id="ee35790a-eed0-43e1-87bf-2bbfd79d916c" />
     <Project Path="services/Journals/Journals.Persistence/Journals.Persistence.csproj" Id="d150f3aa-cb8f-4305-9e91-a0eb88da74b0" />
+  </Folder>
+  <Folder Name="/Services/Review/">
+    <Project Path="Services/Review/Review.API/Review.API.csproj" Id="16efe2d7-6865-47a1-beb2-d4dff462f70d" />
+    <Project Path="Services/Review/Review.Application/Review.Application.csproj" Id="ed7cf6dd-3ad2-4670-adc6-4c03ba52c3c5" />
+    <Project Path="Services/Review/Review.Domain/Review.Domain.csproj" Id="58f56aef-2d86-438a-8ea2-db494ed93333" />
+    <Project Path="Services/Review/Review.Persistence/Review.Persistence.csproj" Id="984e2a16-a2f0-4acf-946c-54657b8f46f1" />
   </Folder>
   <Folder Name="/Services/Submission/">
     <Project Path="Services/Submission/Submission.API/Submission.API.csproj" Id="ade256fb-7e66-41c7-b8d6-1e3c9e72205b" />
