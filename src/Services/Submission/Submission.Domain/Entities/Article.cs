@@ -10,8 +10,8 @@ namespace Submission.Domain.Entities
         public required ArticleType Type { get; set; }
         public ArticleStage Stage { get; internal set; }
         public int JournalId { get; init; }
-        public required virtual int SubmittedById { get; set; }
-        public virtual Person SubmittedBy { get; set; } = null!;
+        public int SubmittedById { get; set; }
+        public Person? SubmittedBy { get; set; } = null!;
         public DateTime SubmittedOn { get; set; }
         public required Journal Journal { get; init; }
 

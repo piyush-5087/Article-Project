@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using MediatR;
 
 namespace Blocks.Domain;
 
-public interface IDomainEvent
+public interface IDomainEvent:INotification
 {
 }

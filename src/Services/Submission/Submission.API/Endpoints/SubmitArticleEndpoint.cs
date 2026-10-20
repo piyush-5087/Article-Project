@@ -1,6 +1,8 @@
 ﻿using Articles.Abstractions;
 using Articles.Security;
 using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Submission.Application.Features.SubmitArticle;
 
 namespace Submission.API.Endpoints;
 

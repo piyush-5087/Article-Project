@@ -10,6 +10,7 @@
     <Project Path="BuildingBlocks/Blocks.Exceptions/Blocks.Exceptions.csproj" Id="9ee14161-8107-4ca0-82f0-707035d7e25b" />
     <Project Path="BuildingBlocks/Blocks.Http.Abstractions/Blocks.Http.Abstractions.csproj" Id="e9327eaa-fd74-4248-af8f-a6c038ef12bc" />
     <Project Path="BuildingBlocks/Blocks.MediatR/Blocks.MediatR.csproj" Id="aae7cb8b-d262-4508-90b5-ad0a9d778a73" />
+    <Project Path="BuildingBlocks/Blocks.Messaging/Blocks.Messaging.csproj" Id="e469a43f-c15c-44ff-bf37-8e4b571e6142" />
     <Project Path="BuildingBlocks/Blocks.Redis/Blocks.Redis.csproj" Id="c21c7ae4-f99b-4ab2-b97a-f5c4edb12b93" />
   </Folder>
   <Folder Name="/Modules/" />
