@@ -14,4 +14,6 @@ public class ArticleActor
     public Person Person { get; set; } = null!;
 
     public UserRoleType Role { get; set; }
+
+    public string TypeDescriminator { get; set; } = null!; // EF discriminator to manage inheritance
 }

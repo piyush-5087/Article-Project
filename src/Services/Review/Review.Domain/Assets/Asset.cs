@@ -3,9 +3,8 @@ using Blocks.Domain.Entities;
 using Review.Domain.Articles;
 using Review.Domain.Assets.Enums;
 using Review.Domain.Assets.ValueObjects;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using File = Review.Domain.Assets.ValueObjects.File;
+
 
 namespace Review.Domain.Assets;
 

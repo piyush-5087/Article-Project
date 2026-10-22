@@ -3,7 +3,6 @@ using Articles.Abstractions.Enums;
 using Blocks.Domain.Entities;
 using Review.Domain.Assets;
 using Review.Domain.Shared;
-using System.Runtime.CompilerServices;
 
 namespace Review.Domain.Articles;
 
