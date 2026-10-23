@@ -6,7 +6,7 @@ namespace Blocks.EntityFrameworkCore
 {
     public static class RepositoryExtensions
     {
-        public static async Task<TEntity> FindByIdOrThrowAsync<TEntity, TContext>(this Repository<TContext, TEntity> repository, int id)
+        public static async Task<TEntity> FindByIdOrThrowAsync<TEntity, TContext>(this RepositoryBase<TContext, TEntity> repository, int id)
             where TEntity : class, IEntity
             where TContext : DbContext
         {
@@ -29,7 +29,7 @@ namespace Blocks.EntityFrameworkCore
         }
 
 
-        public static async Task<TEntity> GetByIdOrThrowAsync<TEntity, TContext>(this Repository<TContext, TEntity> repository, int id)
+        public static async Task<TEntity> GetByIdOrThrowAsync<TEntity, TContext>(this RepositoryBase<TContext, TEntity> repository, int id)
            where TEntity : class, IEntity
            where TContext : DbContext
         {

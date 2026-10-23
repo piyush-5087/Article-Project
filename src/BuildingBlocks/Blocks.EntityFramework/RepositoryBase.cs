@@ -140,7 +140,7 @@ public interface IRepository<TEntity>
 //
 // means TEntity must be a class implementing IEntity.
 //
-public class Repository<TContext, TEntity>
+public class RepositoryBase<TContext, TEntity>
     where TContext : DbContext
     where TEntity : class, IEntity
 {
@@ -199,7 +199,7 @@ public class Repository<TContext, TEntity>
     //
     // Then we obtain the appropriate DbSet for TEntity.
     //
-    public Repository(TContext dbContext)
+    public RepositoryBase(TContext dbContext)
     {
         _dbContext = dbContext;
 

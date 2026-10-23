@@ -4,7 +4,7 @@ namespace Review.Persistence.EntityConfigurations;
 
 public class AssetTypeDefinitionEntityConfiguration : EnumEntityConfiguration<AssetTypeDefinition, AssetType>
 {
-    public void Configure(EntityTypeBuilder<AssetTypeDefinition> builder)
+    public override void Configure(EntityTypeBuilder<AssetTypeDefinition> builder)
     {
         base.Configure(builder);
         builder.Property(e => e.MaxAssetCount).HasDefaultValue(0);
