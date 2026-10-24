@@ -1,5 +1,7 @@
 ﻿
 
+using Review.Domain._Shared;
+
 namespace Review.Persistence.EntityConfigurations;
 
 internal class JournalEntityConfiguration : EntityConfiguration<Journal>

@@ -8,7 +8,7 @@ using File = Review.Domain.Assets.ValueObjects.File;
 
 namespace Review.Domain.Assets;
 
-public class Asset:AggregateEntity
+public partial class Asset:AggregateEntity
 {
     public AssetName Name { get; private set; } = null!;
     public AssetState State { get; private set; }

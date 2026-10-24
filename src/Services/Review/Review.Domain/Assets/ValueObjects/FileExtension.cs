@@ -1,6 +1,6 @@
 ﻿using Blocks.Domain.ValueObjects;
 
-namespace Review.Domain.Assets.ValueObjects;
+namespace Review.Domain.Assets;
 
 public class FileExtension:StringValueObject
 {

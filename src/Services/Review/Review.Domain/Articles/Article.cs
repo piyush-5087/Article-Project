@@ -1,12 +1,13 @@
 ﻿
 using Articles.Abstractions.Enums;
 using Blocks.Domain.Entities;
+using Review.Domain._Shared;
 using Review.Domain.Assets;
 using Review.Domain.Shared;
 
 namespace Review.Domain.Articles;
 
-public class Article:AggregateEntity
+public partial class Article:AggregateEntity
 {
     public required string Title {  get; init; }
     public ArticleType Type { get; init; }

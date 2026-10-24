@@ -1,10 +1,6 @@
 ﻿using Blocks.Domain.ValueObjects;
-using System;
-using System.Collections.Generic;
-using System.IO.Enumeration;
-using System.Text;
 
-namespace Review.Domain.Assets.ValueObjects;
+namespace Review.Domain.Assets;
 
 public partial class File:IValueObject
 {
