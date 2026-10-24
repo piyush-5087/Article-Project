@@ -2,8 +2,10 @@
 using Articles.Abstractions.Events.Dtos;
 using Blocks.Domain;
 using Blocks.Exceptions;
+using FileStorage.Contracts;
 using Mapster;
 using MassTransit;
+using Review.Application.FileStorage;
 using Review.Domain._Shared;
 using Review.Domain.Assets;
 using Review.Domain.Shared;
@@ -15,7 +17,9 @@ public class ArticleApprovedForReviewHandler(
     ArticleRepository _articleRepository,
     Repository<Journal> _journalRepository,
     Repository<Person> _personRepository,
-    AssetTypeDefinitionRepository _assetTypeDefinitionRepository)
+    AssetTypeDefinitionRepository _assetTypeDefinitionRepository,
+    IFileService _fileService,
+    FileServiceFactory _fileServiceFactory)
     : IConsumer<ArticleApprovedForReviewEvent>
 {
     public async Task Consume(ConsumeContext<ArticleApprovedForReviewEvent> context)
@@ -41,8 +45,15 @@ public class ArticleApprovedForReviewHandler(
         {
             var assetTypeDefinition = _assetTypeDefinitionRepository.GetById(assetDto.Type);
             var asset = Asset.CreateFromSubmission(assetDto, assetTypeDefinition, articleDto.Id);
-            //todo - download file from submission and upload to review
 
+            //download file from submission and upload to review
+            var submissionFileService = _fileServiceFactory(FileStorageType.Submission);
+            var (fileStream, fileMetadata) = await submissionFileService.DownloadFileAsync(assetDto.File.FileServerId);
+
+            var uploadRequest = new FileUploadRequest(fileMetadata.StoragePath, fileMetadata.FileName, fileMetadata.ContentType, fileMetadata.FileSize);
+            fileMetadata= await _fileService.UploadAsync(uploadRequest, fileStream);
+
+            asset.CreateFile(fileMetadata, assetTypeDefinition);
             assets.Add(asset);
         }
 

@@ -6,7 +6,7 @@ namespace Review.Persistence.EntityConfigurations;
 
 internal class FileEntityConfiguration
 {
-    public void Configure(ComplexPropertyBuilder<Review.Domain.Assets.ValueObjects.File> builder)
+    public void Configure(ComplexPropertyBuilder<Review.Domain.Assets.File> builder)
     {
         builder.Property(e => e.OriginalName)
             .HasMaxLength(MaxLength.C256).HasComment("Original full file name, with extension.");
@@ -31,4 +31,4 @@ internal class FileEntityConfiguration
     }
 }
 
-}
+

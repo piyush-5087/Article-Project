@@ -1,6 +1,39 @@
+using Carter;
+using Review.API;
+using Review.Application;
+using Review.Persistence;
 var builder = WebApplication.CreateBuilder(args);
+
+#region add services
+
+builder.Services.ConfigureApiOptions(builder.Configuration);
+
+builder.Services
+    .AddApiServices(builder.Configuration)
+    .AddApplicationServices(builder.Configuration)
+    .AddPersistenceServices(builder.Configuration);
+
+#endregion
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+#region use services
+
+app.UseSwagger()
+    .UseSwaggerUI()
+    .UseRouting()
+    .UseAuthentication()
+    .UseAuthorization();
+
+app.MapCarter();
+
+//todo migrate - create the first migration
+
+
+if (app.Environment.IsDevelopment())
+{
+    // todo - test data
+}
+#endregion
+
 
 app.Run();

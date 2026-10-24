@@ -33,7 +33,7 @@ public static class DependencyInjection
             .AddEndpointsApiExplorer()
             .AddSwaggerGen();
 
-        services.AddMongoFileStorage(config);
+        services.AddMongoFileStorageAsSingleton(config);
         var grpcOptions = config.GetSectionByTypeName<GrpcServicesOptions>();
 
         services.AddCodeFirstGrpcClient<IPersonService>(grpcOptions, "Person");

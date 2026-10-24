@@ -9,11 +9,16 @@ using MongoDB.Driver.GridFS;
 
 namespace FileStorage.MongoGridFS;
 
-public class FileService : IFileService
+
+public class FileService(GridFSBucket bucket, IOptions<MongoGridFsFileStorageOptions> options)
+    : FileService<MongoGridFsFileStorageOptions>(bucket, options);
+
+public class FileService<TFileStorageOptions> : IFileService<TFileStorageOptions>
+    where TFileStorageOptions : MongoGridFsFileStorageOptions
 {
     private readonly GridFSBucket _bucket;
     private readonly MongoGridFsFileStorageOptions _options;
-    public FileService(GridFSBucket bucket, IOptions<MongoGridFsFileStorageOptions> options)
+    public FileService(GridFSBucket bucket, IOptions<TFileStorageOptions> options)
         => (_bucket, _options) = (bucket, options.Value);
 
     private const string FilePathMetadataKey = "filepath";
@@ -29,19 +34,34 @@ public class FileService : IFileService
 
         return await UploadInternalAsync(request, stream, overwrite, tags, ct);
     }
-    public async Task<(Stream FileStream, string ContentType)> DownloadFileAsync(string fileId)
+
+    public async Task<FileMetadata> UploadAsync(FileUploadRequest request, Stream stream, bool overwrite = false, Dictionary<string, string>? tags = null, CancellationToken ct = default)
+    {
+        request = request with { FileSize = stream.Length };
+
+        return await UploadInternalAsync(request, stream, overwrite, tags, ct);
+    }
+    public async Task<(Stream FileStream, FileMetadata FileMetadata)> DownloadFileAsync(string fileId, CancellationToken ct)
     {
         if (!ObjectId.TryParse(fileId, out var objectId))
             throw new FileNotFoundException($"Invalid file Id: {fileId}");
 
-        var fileInfo =await _bucket.Find(Builders<GridFSFileInfo>.Filter.Eq("_id", objectId)).FirstOrDefaultAsync();
-        if(fileInfo is null)
+        var fileInfo = await _bucket.Find(Builders<GridFSFileInfo>.Filter.Eq("_id", objectId)).FirstOrDefaultAsync();
+        if (fileInfo is null)
             throw new FileNotFoundException($"No file found with Id: {fileId}");
 
         var stream = await _bucket.OpenDownloadStreamAsync(objectId);
-        var contentType = fileInfo.Metadata?.GetValue(ContentTypeMetadataKey,DefaultContentType)?.AsString ?? DefaultContentType;
 
-        return (stream, contentType);
+        var metadata = fileInfo.Metadata;
+
+        var fileMetadata = new FileMetadata(
+            StoragePath: metadata[nameof(FileMetadata.StoragePath)].AsString,
+            FileName: metadata[nameof(FileMetadata.FileName)].AsString,
+            ContentType: metadata[nameof(FileMetadata.ContentType)].AsString,
+            FileSize: fileInfo.Length,
+            FileId: fileId.ToString()
+            );
+        return (stream, fileMetadata);
     }
 
     public async Task<bool> TryDeleteAsync(string fileId, CancellationToken ct = default)
@@ -89,5 +109,6 @@ public class FileService : IFileService
             FileId: fileId.ToString()
         );
     }
+
 
 }
