@@ -3,11 +3,12 @@ using Articles.Abstractions.Enums;
 using Blocks.Domain.Entities;
 using Review.Domain._Shared;
 using Review.Domain.Assets;
+using Review.Domain.Invitations;
 using Review.Domain.Shared;
 
 namespace Review.Domain.Articles;
 
-public partial class Article:AggregateEntity
+public partial class Article:AggregateRoot
 {
     public required string Title {  get; init; }
     public ArticleType Type { get; init; }
@@ -22,5 +23,6 @@ public partial class Article:AggregateEntity
     public IReadOnlyCollection<ArticleActor> Actors => _actors.AsReadOnly();
     private readonly List<Asset> _assets = new List<Asset>();
     public IReadOnlyCollection<Asset> Assets => _assets.AsReadOnly();
-
+    private readonly List<ReviewInvitation> _invitations = new List<ReviewInvitation>();
+    public IReadOnlyCollection<ReviewInvitation> Invitations => _invitations.AsReadOnly();
 }

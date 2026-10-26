@@ -8,7 +8,7 @@ public static class MediatorExtensions
 {
     public static async Task<int> DispatchDomainEventsAsync(this IMediator mediator, DbContext dbContext, CancellationToken ct=default)
     {
-        var domainAggragates = dbContext.ChangeTracker.Entries<IAggregateEntity>();
+        var domainAggragates = dbContext.ChangeTracker.Entries<IAggregateRoot>();
 
         var domainEvents = domainAggragates.SelectMany(x => x.Entity.DomainEvents).ToList();
 
