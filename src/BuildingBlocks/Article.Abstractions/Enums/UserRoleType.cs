@@ -20,6 +20,8 @@ public enum UserRoleType
 
     [Description("Review Editor")]
     REVED = 21,
+    [Description("Reviewer")]
+    REV = 22,
 
     [Description("User admin")]
     USERADMIN=4

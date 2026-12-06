@@ -1,4 +1,5 @@
 ﻿using Articles.Abstractions;
+using Articles.Abstractions.Enums;
 using Articles.Abstractions.Events.Dtos;
 using Auth.Grpc;
 using Blocks.Domain;
@@ -6,6 +7,7 @@ using Review.Domain.Articles.Events;
 using Review.Domain.Assets;
 using Review.Domain.Invitations;
 using Review.Domain.Invitations.ValueObjects;
+using Review.Domain.Reviewers;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -75,5 +77,15 @@ public partial class Article
         _invitations.Add(invitation);
 
         return invitation;
+    }
+
+    public void AssignReviewer(Reviewer reviewer, IArticleAction action)
+    {
+        if (_actors.Exists(a => a.PersonId == reviewer.Id && a.Role == UserRoleType.REV))
+            throw new DomainException($"Reviewer {reviewer.Email} is already assigned to the article.");
+
+        reviewer.AddSpecialization(new ReviewerSpecialization() { JournalId = this.JournalId, ReviewerId = reviewer.Id });
+        _actors.Add(new ArticleActor() { PersonId = reviewer.Id, Role = UserRoleType.REV });
+        AddDomainEvent(new ReviewerAssigned(this, reviewer, action));
     }
 }

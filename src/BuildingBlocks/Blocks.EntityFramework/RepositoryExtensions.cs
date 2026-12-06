@@ -1,12 +1,14 @@
-﻿using Blocks.Domain.Entities;
+﻿using Blocks.Core;
+using Blocks.Domain.Entities;
 using Blocks.Exceptions;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace Blocks.EntityFrameworkCore
 {
     public static class RepositoryExtensions
     {
-        public static async Task<TEntity> FindByIdOrThrowAsync<TEntity, TContext>(this RepositoryBase<TContext, TEntity> repository, int id)
+        public static async Task<TEntity> FindByIdOrThrowAsync<TEntity, TContext>(this RepositoryBase<TContext, TEntity> repository, int id, CancellationToken ct = default)
             where TEntity : class, IEntity
             where TContext : DbContext
         {
@@ -17,7 +19,7 @@ namespace Blocks.EntityFrameworkCore
             return entity;
         }
 
-        public static async Task<TEntity> FindByIdOrThrowAsync<TEntity>(this DbSet<TEntity> dbSet, int id)
+        public static async Task<TEntity> FindByIdOrThrowAsync<TEntity>(this DbSet<TEntity> dbSet, int id, CancellationToken ct = default)
             where TEntity : class, IEntity
 
         {
@@ -29,7 +31,7 @@ namespace Blocks.EntityFrameworkCore
         }
 
 
-        public static async Task<TEntity> GetByIdOrThrowAsync<TEntity, TContext>(this RepositoryBase<TContext, TEntity> repository, int id)
+        public static async Task<TEntity> GetByIdOrThrowAsync<TEntity, TContext>(this RepositoryBase<TContext, TEntity> repository, int id, CancellationToken ct = default)
            where TEntity : class, IEntity
            where TContext : DbContext
         {
@@ -39,6 +41,10 @@ namespace Blocks.EntityFrameworkCore
 
             return entity;
         }
+
+        public static async Task<TEntity> SingleOrThrowAsync<TEntity>(this IQueryable<TEntity> source, Expression<Func<TEntity, bool>> predicate, CancellationToken ct=default)
+            where TEntity : class, IEntity<int>
+            => Guard.NotFound(await source.SingleOrDefaultAsync(predicate, ct));
 
     }
 }

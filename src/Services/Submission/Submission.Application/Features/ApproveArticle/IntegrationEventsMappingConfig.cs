@@ -1,9 +1,6 @@
 ﻿using Articles.Abstractions.Events.Dtos;
 using Mapster;
 using Submission.Domain.ValueObjects;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Submission.Application.Features.ApproveArticle;
 

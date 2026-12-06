@@ -1,5 +1,6 @@
 ﻿
 
+using Review.Domain.Reviewers;
 using Review.Domain.Shared;
 
 namespace Review.Persistence.EntityConfigurations;

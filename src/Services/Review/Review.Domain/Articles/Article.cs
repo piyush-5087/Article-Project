@@ -21,6 +21,7 @@ public partial class Article:AggregateRoot
     public Journal Journal { get; init; } = null!;
     private readonly List<ArticleActor> _actors = new List<ArticleActor>();
     public IReadOnlyCollection<ArticleActor> Actors => _actors.AsReadOnly();
+    public Editor Editor =>(Editor) _actors.Single(a => a.Role == UserRoleType.REVED).Person;
     private readonly List<Asset> _assets = new List<Asset>();
     public IReadOnlyCollection<Asset> Assets => _assets.AsReadOnly();
     private readonly List<ReviewInvitation> _invitations = new List<ReviewInvitation>();
