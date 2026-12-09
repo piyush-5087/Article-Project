@@ -6,7 +6,6 @@ using FileStorage.Contracts;
 using Mapster;
 using MassTransit;
 using Review.Application.FileStorage;
-using Review.Domain._Shared;
 using Review.Domain.Assets;
 using Review.Domain.Shared;
 
