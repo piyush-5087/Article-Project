@@ -1,6 +1,6 @@
 ﻿using Articles.Abstractions;
 using Articles.Abstractions.Enums;
-using Articles.Abstractions.Events.Dtos;
+using Articles.IntegrationEvents.Contracts.Dtos;
 using Auth.Grpc;
 using Blocks.Domain;
 using Review.Domain.Articles.Events;

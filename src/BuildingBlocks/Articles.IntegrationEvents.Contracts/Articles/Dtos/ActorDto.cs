@@ -1,9 +1,6 @@
 ﻿using Articles.Abstractions.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Articles.Abstractions.Events.Dtos;
+namespace Articles.IntegrationEvents.Contracts.Dtos;
 
 public record ActorDto(
     UserRoleType Role,

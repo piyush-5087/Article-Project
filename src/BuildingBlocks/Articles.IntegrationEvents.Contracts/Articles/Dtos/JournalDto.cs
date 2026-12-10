@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Articles.Abstractions.Events.Dtos;
+namespace Articles.IntegrationEvents.Contracts.Dtos;
 
 public record JournalDto(
     int Id,

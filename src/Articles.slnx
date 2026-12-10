@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/BuildingBlocks/">
+    <Project Path="BuildingBlocks/Articles.IntegrationEvents.Contracts/Articles.IntegrationEvents.Contracts.csproj" Id="01d30d63-c455-4f96-a34c-fdd4116f1e08" />
     <Project Path="D:/Projects/ArticleProject/articles/src/BuildingBlocks/Article.Abstractions/Articles.Abstractions.csproj" Id="37133c6b-3c80-4e2d-9884-ccab3ab37207" />
     <Project Path="D:/Projects/ArticleProject/articles/src/BuildingBlocks/Articles.Grpc.Contracts/Articles.Grpc.Contracts.csproj" Id="7536f278-59ab-4aed-bcec-a1730d0365ed" />
     <Project Path="D:/Projects/ArticleProject/articles/src/BuildingBlocks/Articles.Security/Articles.Security.csproj" Id="3dae4546-e34e-40da-ad97-21ee340f9ba1" />

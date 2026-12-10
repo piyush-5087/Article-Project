@@ -1,9 +1,7 @@
-﻿using Articles.Abstractions.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using Articles.Abstractions.Enums;
 
-namespace Articles.Abstractions.Events.Dtos;
+namespace Articles.IntegrationEvents.Contracts.Dtos;
 
 public record AssetDto(
     int Id,
