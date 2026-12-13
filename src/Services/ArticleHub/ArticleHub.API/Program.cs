@@ -1,5 +1,6 @@
 using ArticleHub.API;
 using ArticleHub.Persistence;
+using Blocks.AspNetCore.Filters;
 using Blocks.AspNetCore.Middlewares;
 using Carter;
 
@@ -27,7 +28,7 @@ app.UseSwagger()
     //.UseMiddleware<RequestContextMiddleware>()
     //.UseMiddleware<ResponseTimingMiddleware>();
 
-var api = app.MapGroup("/api");
+var api = app.MapGroup("/api").AddEndpointFilter<AssignUserIdFilter>();
 api.MapCarter();
 
 #endregion

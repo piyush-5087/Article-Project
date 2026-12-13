@@ -1,3 +1,4 @@
+using Blocks.AspNetCore.Filters;
 using Blocks.AspNetCore.Middlewares;
 using Submission.API;
 using Submission.API.Endpoints;
@@ -24,6 +25,7 @@ app.UseSwagger()
     ;
 
 app.MapAllEndpoints();
+app.MapGroup("/api").AddEndpointFilter<AssignUserIdFilter>();
 
 //todo migrate - create the first migration
 

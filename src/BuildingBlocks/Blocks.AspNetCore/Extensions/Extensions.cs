@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
 
 namespace Blocks.AspNetCore.Extensions;
 
@@ -29,4 +30,13 @@ public static class Extensions
 
         return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
     }
+
+
+    public static string? GetClaimValue(this IHttpContextAccessor httpContextAccessor, string claimName)
+    {
+        var user = httpContextAccessor.HttpContext?.User;
+        return user?.FindFirstValue(claimName);
+    }
+
+
 }
