@@ -1,3 +1,4 @@
+using Blocks.AspNetCore.Middlewares;
 using Carter;
 using Review.API;
 using Review.Application;
@@ -20,9 +21,11 @@ var app = builder.Build();
 
 app.UseSwagger()
     .UseSwaggerUI()
+    .UseMiddleware<GlobalExceptionMiddleware>()
     .UseRouting()
     .UseAuthentication()
-    .UseAuthorization();
+    .UseAuthorization()
+    ;
 
 app.MapCarter();
 

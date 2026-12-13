@@ -1,7 +1,6 @@
-﻿using Blocks.Core.Mapster;
+﻿using Blocks.Mapster;
 using Blocks.MediatR.Behaviours;
 using Blocks.Messaging.MassTransit;
-using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Submission.Application.Features.CreateArticle;

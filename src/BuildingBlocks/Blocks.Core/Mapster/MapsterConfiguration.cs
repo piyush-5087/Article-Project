@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace Blocks.Core.Mapster;
+namespace Blocks.Mapster;
 
 public static class MapsterConfiguration
 {

@@ -2,6 +2,7 @@ using Auth.API;
 using Auth.API.Features.Persons;
 using Auth.Application;
 using Auth.Persistence;
+using Blocks.AspNetCore.Middlewares;
 using FastEndpoints.Swagger;
 
 
@@ -25,11 +26,12 @@ var app = builder.Build();
 app
     .UseSwagger()
     .UseSwaggerUI()
+    .UseMiddleware<GlobalExceptionMiddleware>()
     .UseHttpsRedirection()
     .UseRouting()
     .UseFastEndpoints()
     .UseSwaggerGen()
-    ;
+    ; 
 
 
 app.MapGrpcService<PersonGrpcService>();    

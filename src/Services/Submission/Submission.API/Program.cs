@@ -1,3 +1,4 @@
+using Blocks.AspNetCore.Middlewares;
 using Submission.API;
 using Submission.API.Endpoints;
 using Submission.Application;
@@ -18,7 +19,9 @@ var app = builder.Build();
 
 app.UseSwagger()
     .UseSwaggerUI()
-    .UseRouting();
+    .UseMiddleware<GlobalExceptionMiddleware>()
+    .UseRouting()
+    ;
 
 app.MapAllEndpoints();
 

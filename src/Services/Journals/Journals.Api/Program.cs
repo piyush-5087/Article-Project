@@ -1,4 +1,5 @@
 
+using Blocks.AspNetCore.Middlewares;
 using FastEndpoints;
 using FastEndpoints.Swagger;
 using Journals.Api;
@@ -23,10 +24,12 @@ var app = builder.Build();
 app
     .UseSwagger()
     .UseSwaggerUI()
+    .UseMiddleware<GlobalExceptionMiddleware>()
     .UseHttpsRedirection()
     .UseRouting()
     .UseFastEndpoints()
-    .UseSwaggerGen();
+    .UseSwaggerGen()
+    ;
     
 
 #endregion

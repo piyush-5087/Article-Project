@@ -18,5 +18,6 @@
 
     <ItemGroup>
       <ProjectReference Include="..\..\Modules\EmailService\EmailService.Smtp\EmailService.Smtp.csproj" />
+      <ProjectReference Include="..\Blocks.Domain\Blocks.Domain.csproj" />
     </ItemGroup>
 </Project>
