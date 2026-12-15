@@ -11,7 +11,20 @@ EXPOSE 8080
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["services/Journals/Journals.Api/Journals.Api.csproj", "services/Journals/Journals.Api/"]
+COPY ["services/Journals/Journals.Api/Journals.Api.csproj","services/Journals/Journals.Api/"]
+COPY ["BuildingBlocks/Article.Abstractions/Articles.Abstractions.csproj","BuildingBlocks/Article.Abstractions/"]
+COPY ["BuildingBlocks/Blocks.Domain/Blocks.Domain.csproj","BuildingBlocks/Blocks.Domain/"]
+COPY ["BuildingBlocks/Articles.Grpc.Contracts/Articles.Grpc.Contracts.csproj","BuildingBlocks/Articles.Grpc.Contracts/"]
+COPY ["BuildingBlocks/Articles.Security/Articles.Security.csproj","BuildingBlocks/Articles.Security/"]
+COPY ["BuildingBlocks/Blocks.AspNetCore/Blocks.AspNetCore.csproj","BuildingBlocks/Blocks.AspNetCore/"]
+COPY ["Modules/EmailService/EmailService.Smtp/EmailService.Smtp.csproj","Modules/EmailService/EmailService.Smtp/"]
+COPY ["BuildingBlocks/Blocks.Core/Blocks.Core.csproj","BuildingBlocks/Blocks.Core/"]
+COPY ["BuildingBlocks/Blocks.Exceptions/Blocks.Exceptions.csproj","BuildingBlocks/Blocks.Exceptions/"]
+COPY ["Modules/EmailService/EmailService.Contracts/EmailService.Contracts.csproj","Modules/EmailService/EmailService.Contracts/"]
+COPY ["BuildingBlocks/Blocks.FastEndpoints/Blocks.FastEndpoints.csproj","BuildingBlocks/Blocks.FastEndpoints/"]
+COPY ["services/Journals/Journals.Domain/Journals.Domain.csproj","services/Journals/Journals.Domain/"]
+COPY ["BuildingBlocks/Blocks.Redis/Blocks.Redis.csproj","BuildingBlocks/Blocks.Redis/"]
+COPY ["services/Journals/Journals.Persistence/Journals.Persistence.csproj","services/Journals/Journals.Persistence/"]
 RUN dotnet restore "./services/Journals/Journals.Api/Journals.Api.csproj"
 COPY . .
 WORKDIR "/src/services/Journals/Journals.Api"

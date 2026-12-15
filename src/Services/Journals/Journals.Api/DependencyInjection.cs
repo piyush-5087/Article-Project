@@ -3,7 +3,9 @@
 using Articles.Security;
 using Auth.Grpc;
 using Blocks.AspNetCore.Grpc;
+using Blocks.AspNetCore.Providers;
 using Blocks.Core.Extensions;
+using Blocks.Core.Security;
 using Blocks.Mapster;
 using FastEndpoints;
 using Microsoft.AspNetCore.Http.Json;
@@ -35,12 +37,14 @@ public static class DependencyInjection
             .AddJwtAuthentication(configuration)
             .AddMapsterConfigsFromCurrentAssembly()
             .AddAuthorization();
-
+        services.AddScoped<IClaimsProvider, HttpContextProvider>()
+            .AddScoped<HttpContextProvider>();
         //server
         services.AddCodeFirstGrpc(options =>
         {
             options.ResponseCompressionLevel = CompressionLevel.Fastest;
             options.EnableDetailedErrors = true;
+            options.Interceptors.Add<AssignUserIdInterceptor>();
         });
 
         //client

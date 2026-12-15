@@ -20,7 +20,7 @@ public static class DependencyInjection
                 config.RegisterServicesFromAssemblies(Assembly.GetExecutingAssembly());
 
                 config.AddOpenBehavior(typeof(ValidationBehavior<,>));
-                config.AddOpenBehavior(typeof(SetUserIdBehaviour<,>));
+                config.AddOpenBehavior(typeof(AssignUserIdBehaviour<,>));
             })
             .AddMassTransitWithRabbitMQ(configuration, Assembly.GetExecutingAssembly());
 

@@ -15,7 +15,9 @@ public static class DependencyInjection
     {
         var connectionString = config.GetConnectionString("Database");
         services.AddSingleton(new RedisConnectionProvider(connectionString));
-        var redis = ConnectionMultiplexer.Connect(connectionString!.Replace("redis://", ""));
+        var redisOptions = ConfigurationOptions.Parse(connectionString!.Replace("redis://", ""));
+        redisOptions.AbortOnConnectFail = false;
+        var redis = ConnectionMultiplexer.Connect(redisOptions);
         services.AddSingleton<IConnectionMultiplexer>(redis);
 
         services.AddSingleton<JournalDbContext>();

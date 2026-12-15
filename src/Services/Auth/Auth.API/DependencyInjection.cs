@@ -2,6 +2,7 @@
 using Auth.API.Features.Persons;
 using Auth.Domain.Users;
 using Auth.Persistence;
+using Blocks.AspNetCore.Grpc;
 using Blocks.Core.Extensions;
 using EmailService.Smtp;
 using FastEndpoints;
@@ -39,6 +40,7 @@ public static class DependenciesConfiguration
         {
             options.ResponseCompressionLevel = CompressionLevel.Fastest;
             options.EnableDetailedErrors = true;
+            options.Interceptors.Add<AssignUserIdInterceptor>();
         });
 
         return services;

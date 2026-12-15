@@ -1,10 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿
+using Blocks.Domain.Entities;
 
 namespace Auth.Domain.Users;
 
-public class RefreshToken
+public class RefreshToken:Entity
 {
     public int UserId {  get; set; }
     public required string Token {  get; set; }

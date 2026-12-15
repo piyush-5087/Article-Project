@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
     <DockerfileContext>..\..\..</DockerfileContext>
+    <UserSecretsId>542dfaa9-01e9-4380-8549-7f12189fa3e4</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

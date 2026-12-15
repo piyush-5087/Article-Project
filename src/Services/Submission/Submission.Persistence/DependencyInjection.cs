@@ -30,7 +30,7 @@ public static class DependencyInjection
     provider => provider.GetRequiredService<AssetTypeRepository>());
         services.AddScoped(typeof(ArticleRepository));
         services.AddScoped< AssetTypeRepository > ();
-
+        services.AddScoped<PersonRepository>();
         return services;
     }
 }

@@ -17,6 +17,6 @@ public class IntegrationEventsMappingConfig : IRegister
 
         config.ForType<string, EmailAddress>()
             .MapWith(src => EmailAddress.Create(src));
-        throw new NotImplementedException();
+       
     }
 }

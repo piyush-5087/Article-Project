@@ -1,5 +1,6 @@
 
 using Blocks.AspNetCore.Middlewares;
+using Blocks.FastEndpoints;
 using FastEndpoints;
 using FastEndpoints.Swagger;
 using Journals.Api;
@@ -27,7 +28,13 @@ app
     .UseMiddleware<GlobalExceptionMiddleware>()
     .UseHttpsRedirection()
     .UseRouting()
-    .UseFastEndpoints()
+    .UseFastEndpoints(config =>
+    {
+        config.Endpoints.Configurator = ed =>
+        {
+            ed.PreProcessor<AssignUserIdPreProcessor>(Order.Before);
+        };
+    })
     .UseSwaggerGen()
     ;
     
