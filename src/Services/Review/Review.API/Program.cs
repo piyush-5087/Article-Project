@@ -3,6 +3,7 @@ using Carter;
 using Review.API;
 using Review.Application;
 using Review.Persistence;
+using Blocks.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 #region add services
@@ -28,6 +29,7 @@ app.UseSwagger()
     ;
 
 app.MapCarter();
+app.Migrate<ReviewDbContext>();
 
 //todo migrate - create the first migration
 

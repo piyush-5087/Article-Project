@@ -3,6 +3,7 @@ using ArticleHub.Persistence;
 using Blocks.AspNetCore.Filters;
 using Blocks.AspNetCore.Middlewares;
 using Carter;
+using Blocks.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,7 +36,7 @@ api.MapCarter();
 
 #region Init Data
 
-//app.Migrate<ArticleHubDbContext>();
+app.Migrate<ArticleHubDbContext>();
 
 if (app.Environment.IsDevelopment())
 {

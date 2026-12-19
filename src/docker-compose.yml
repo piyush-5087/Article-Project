@@ -64,12 +64,18 @@ services:
 
   sqlserver:
     image: mcr.microsoft.com/mssql/server:2022-latest
+    volumes:
+      - sqlserver_data:/var/opt/mssql
 
   journals-redisdb:
     image: redis/redis-stack
+    volumes:
+      - journals_redis_data:/data
 
   postgres:
     image: postgres
+    volumes:
+      - articlehub_data:/var/lib/postgresql
 
   articlehub-hasura:
     image: hasura/graphql-engine
@@ -87,6 +93,8 @@ services:
       - mongo_gridfs_data:/data/db
 
 volumes:
+  sqlserver_data:
+  journals_redis_data:
   articlehub_data:
   rabbitmq_data:
   mongo_gridfs_data:

@@ -3,6 +3,7 @@ using Auth.API.Features.Persons;
 using Auth.Application;
 using Auth.Persistence;
 using Blocks.AspNetCore.Middlewares;
+using Blocks.EntityFrameworkCore;
 using FastEndpoints.Swagger;
 
 
@@ -32,7 +33,8 @@ app
     ; 
 
 
-app.MapGrpcService<PersonGrpcService>();    
+app.MapGrpcService<PersonGrpcService>();
+app.Migrate<AuthDbContext>();
 #endregion
 
 

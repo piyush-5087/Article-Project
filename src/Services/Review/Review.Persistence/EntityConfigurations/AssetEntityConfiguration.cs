@@ -21,7 +21,7 @@ internal class AssetEntityConfiguration : EntityConfiguration<Asset>
         });
 
         builder.HasOne(d => d.Article).WithMany(p => p.Assets)
-            .HasForeignKey(d => d.Article.Id)
+            .HasForeignKey(d => d.ArticleId)
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne(e => e.TypeDefinition).WithMany()
