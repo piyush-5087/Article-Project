@@ -13,7 +13,7 @@ using Submission.Persistence;
 namespace Submission.Persistence.Migrations
 {
     [DbContext(typeof(SubmissionDbContext))]
-    [Migration("20261216202436_InitialCreate")]
+    [Migration("20261219115725_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
