@@ -7,6 +7,8 @@ using Submission.Application;
 using Submission.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.ConfigureApiOptions(builder.Configuration);
 #region add services
 
 builder.Services

@@ -1,4 +1,5 @@
 using Auth.API;
+using Auth.API.Extensions;
 using Auth.API.Features.Persons;
 using Auth.Application;
 using Auth.Persistence;
@@ -36,6 +37,7 @@ app
 
 app.MapGrpcService<PersonGrpcService>();
 app.Migrate<AuthDbContext>();
+await app.SeedAdminUserAsync();
 #endregion
 
 

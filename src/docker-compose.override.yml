@@ -36,7 +36,7 @@ services:
       - ASPNETCORE_HTTPS_PORTS=8081
       - ASPNETCORE_Kestrel__Certificates__Default__Path=/home/app/.aspnet/https/aspnetapp.pfx
       - ASPNETCORE_Kestrel__Certificates__Default__Password=Password123!
-      - ConnectionStrings__Database=Server=postgres;Port=5432;Database=ArticleHubDb;User Id=postgres;Password=Password123!;Encrypt=False;TrustServerCertificate=True;
+      - ConnectionStrings__Database=Host=postgres;Port=5432;Database=ArticleHubDb;Username=postgres;Password=Password123!;
     ports:
       - "4403:8080"
       - "4453:8081"
