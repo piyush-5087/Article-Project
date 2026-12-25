@@ -24,9 +24,9 @@ public static class GrpcClientRegistrationExtensions
                 {
                     HttpHandler = new HttpClientHandler
                     {
-#if DEBUG
+//#if DEBUG
                         ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator
-#endif
+//#endif
                     }
                 });
             return channel.CreateGrpcService<TClient>();

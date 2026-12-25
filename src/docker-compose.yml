@@ -1,6 +1,7 @@
 services:
   auth-api:
     image: ${DOCKER_REGISTRY-}authapi
+    restart: on-failure
     depends_on:
       - sqlserver
       - rabbitmq
@@ -13,6 +14,7 @@ services:
 
   journals-api:
     image: ${DOCKER_REGISTRY-}journals-api
+    restart: on-failure
     depends_on:
       - journals-redisdb
       - rabbitmq
@@ -25,6 +27,7 @@ services:
 
   articleHub-api:
     image: ${DOCKER_REGISTRY-}articlehub-api
+    restart: on-failure
     depends_on:
       - postgres
       - articlehub-hasura
@@ -38,6 +41,7 @@ services:
 
   submission-api:
     image: ${DOCKER_REGISTRY-}submission-api
+    restart: on-failure
     depends_on:
       - sqlserver
       - rabbitmq
@@ -51,6 +55,7 @@ services:
 
   review-api:
     image: ${DOCKER_REGISTRY-}review-api
+    restart: on-failure
     depends_on:
       - sqlserver
       - rabbitmq

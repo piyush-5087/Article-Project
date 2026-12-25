@@ -28,6 +28,8 @@ app
     .UseMiddleware<GlobalExceptionMiddleware>()
     .UseHttpsRedirection()
     .UseRouting()
+    .UseAuthentication()
+    .UseAuthorization()
     .UseFastEndpoints(config =>
     {
         config.Endpoints.Configurator = ed =>

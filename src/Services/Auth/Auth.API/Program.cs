@@ -28,9 +28,10 @@ app
     .UseMiddleware<GlobalExceptionMiddleware>()
     .UseHttpsRedirection()
     .UseRouting()
+    .UseAuthentication()
+    .UseAuthorization()
     .UseFastEndpoints()
-    .UseSwaggerGen()
-    ; 
+    .UseSwaggerGen();
 
 
 app.MapGrpcService<PersonGrpcService>();

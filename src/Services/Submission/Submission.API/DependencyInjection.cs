@@ -31,7 +31,9 @@ public static class DependencyInjection
         services
             .AddMemoryCache()            // Basic cache
             .AddEndpointsApiExplorer()
-            .AddSwaggerGen();
+            .AddSwaggerGen()
+            .AddJwtAuthentication(config) // Jwt Authentication
+            .AddAuthorization();         // Authorization configurations;
 
         services.AddMongoFileStorageAsSingleton(config);
         var grpcOptions = config.GetSectionByTypeName<GrpcServicesOptions>();

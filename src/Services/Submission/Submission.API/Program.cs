@@ -23,7 +23,8 @@ app.UseSwagger()
     .UseSwaggerUI()
     .UseMiddleware<GlobalExceptionMiddleware>()
     .UseRouting()
-    ;
+    .UseAuthentication()
+    .UseAuthorization();
 
 app.MapAllEndpoints();
 app.MapGroup("/api").AddEndpointFilter<AssignUserIdFilter>();

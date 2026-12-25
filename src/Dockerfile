@@ -7,7 +7,7 @@ EXPOSE 8081
 
 # 2) Restore & Build & Publish
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
-ARG BUILD_CONFIGURATION=Release
+ARG BUILD_CONFIGURATION=Debug
 ARG APP_NAME
 ARG PROJECT_PATH
 
