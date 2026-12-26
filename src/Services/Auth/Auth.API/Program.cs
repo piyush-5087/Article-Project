@@ -6,6 +6,7 @@ using Auth.Persistence;
 using Blocks.AspNetCore.Middlewares;
 using Blocks.EntityFrameworkCore;
 using FastEndpoints.Swagger;
+using System.Text.Json.Serialization;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,7 +32,11 @@ app
     .UseRouting()
     .UseAuthentication()
     .UseAuthorization()
-    .UseFastEndpoints()
+    .UseFastEndpoints(c =>
+    {
+        c.Serializer.Options.PropertyNameCaseInsensitive = true;
+        c.Serializer.Options.Converters.Add(new JsonStringEnumConverter());
+    })
     .UseSwaggerGen();
 
 

@@ -4,6 +4,7 @@ using Blocks.FastEndpoints;
 using FastEndpoints;
 using FastEndpoints.Swagger;
 using Journals.Api;
+using Journals.Api.Features.Journals;
 using Journals.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,8 +40,8 @@ app
     })
     .UseSwaggerGen()
     ;
-    
 
+app.MapGrpcService<JournalGrpcService>();
 #endregion
 
 

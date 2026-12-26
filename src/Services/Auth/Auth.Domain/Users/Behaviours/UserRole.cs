@@ -1,9 +1,4 @@
-﻿using Mapster;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Auth.Domain.Users;
+﻿namespace Auth.Domain.Users;
 
 public partial class UserRole
 {
@@ -17,8 +12,11 @@ public partial class UserRole
             && userRoleInfo.StartDate.Value.Date >= userRoleInfo.ExpiringDate.Value.Date)
             throw new ArgumentException("Expiration date must be after the start date", nameof(userRoleInfo.ExpiringDate));
 
-        var userRole = userRoleInfo.Adapt<UserRole>();
-
-        return userRole;
+        return new UserRole
+        {
+            RoleId = (int)userRoleInfo.Type,
+            StartDate = userRoleInfo.StartDate,
+            ExpiringDate = userRoleInfo.ExpiringDate
+        };
     }
 }

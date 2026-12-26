@@ -7,6 +7,9 @@ services:
       - ASPNETCORE_Kestrel__Certificates__Default__Path=/home/app/.aspnet/https/aspnetapp.pfx
       - ASPNETCORE_Kestrel__Certificates__Default__Password=Password123!
       - ConnectionStrings__Database=Server=sqlserver;Database=AuthDb;User Id=sa;Password=Password123!;Encrypt=False;TrustServerCertificate=True;
+      - EmailOptions__Smtp__Host=mailpit
+      - EmailOptions__Smtp__Port=1025
+      - EmailOptions__Smtp__UseSSL=false
     ports:
       - "4401:8080"
       - "4451:8081"
@@ -67,6 +70,9 @@ services:
       - ASPNETCORE_Kestrel__Certificates__Default__Path=/home/app/.aspnet/https/aspnetapp.pfx
       - ASPNETCORE_Kestrel__Certificates__Default__Password=Password123!
       - ConnectionStrings__Database=Server=sqlserver;Database=ReviewDb;User Id=sa;Password=Password123!;Encrypt=False;TrustServerCertificate=True;
+      - EmailOptions__Smtp__Host=mailpit
+      - EmailOptions__Smtp__Port=1025
+      - EmailOptions__Smtp__UseSSL=false
     ports:
       - "4405:8080"
       - "4455:8081"
@@ -125,5 +131,13 @@ services:
     environment:
       RABBIT_DEFAULT_USER: guest
       RABBIT_DEFAULT_PASS: guest
-  
+    
+  mailpit:
+    restart: always
+    ports:
+      - "8025:8025"  # Web Inbox UI: http://localhost:8025
+      - "1025:1025"  # SMTP
+    environment:
+      - MP_SMTP_AUTH_ACCEPT_ANY=1
+      - MP_SMTP_AUTH_ALLOW_INSECURE=1
   

@@ -11,6 +11,7 @@ using Microsoft.AspNetCore.Identity;
 using ProtoBuf.Grpc.Server;
 using System.IO.Compression;
 using System.Security.Claims;
+using System.Text.Json.Serialization;
 
 namespace Auth.API;
 
@@ -28,7 +29,11 @@ public static class DependenciesConfiguration
     {
         services
             .AddFastEndpoints()
-            .SwaggerDocument()
+            .SwaggerDocument(o =>
+            {
+                o.SerializerSettings = s =>
+                    s.Converters.Add(new JsonStringEnumConverter());
+            })
             .AddJwtAuthentication(configuration)
             .AddJwtIdentity(configuration)
             .AddAuthorization();

@@ -31,6 +31,8 @@ public class CreateUserEndpoint(
                 person = await CreatePersonAsync(command, ct);
 
             var user = Domain.Users.User.Create(command);
+            user.PersonId = person.Id;
+            user.Person = person;
 
 
             var result = await userManager.CreateAsync(user);
