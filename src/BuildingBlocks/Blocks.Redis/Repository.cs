@@ -21,7 +21,8 @@ public class Repository<T>
 
     public async Task AddAsync(T entity)
     {
-        entity.Id = await GenerateNewId();
+        if (entity.Id == 0)
+            entity.Id = await GenerateNewId();
         await _collection.InsertAsync(entity);
     }
 

@@ -9,7 +9,40 @@ namespace Articles.Grpc.Contracts.Journals;
 public interface IJournalService
 {
     [OperationContract]
+    ValueTask<GetJournalResponse> GetJournalByIdAsync(GetJournalByIdRequest request, CallContext context=default);
+
+    [OperationContract]
     ValueTask<IsEditorAssignedToJournalResponse> IsEditorAssignedToJournalAsync(IsEditorAssignedToJournalRequest request, CallContext context = default);
+}
+
+[ProtoContract]
+public class GetJournalByIdRequest
+{
+    [ProtoMember(1)]
+    public int JournalId {  get; set; }
+}
+
+[ProtoContract]
+public class GetJournalResponse
+{
+    [ProtoMember(1)]
+    public JournalInfo Journal { get; set; } = default!;
+}
+
+[ProtoContract]
+public class JournalInfo
+{
+    [ProtoMember(1)]
+    public int Id { get; set; } = default!;
+
+    [ProtoMember(2)]
+    public string Name { get; set; } = default!;
+
+    [ProtoMember(3)]
+    public string Abbreviation { get; set; } = default!;
+
+    [ProtoMember(4)]
+    public int ChiefEditorUserId { get; set; } = default!;
 }
 
 

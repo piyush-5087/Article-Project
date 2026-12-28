@@ -32,8 +32,7 @@ namespace Submission.Persistence.Migrations
                 name: "Journals",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<int>(type: "int", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(64)", maxLength: 64, nullable: false),
                     Abbreviation = table.Column<string>(type: "nvarchar(8)", maxLength: 8, nullable: false)
                 },
@@ -74,8 +73,8 @@ namespace Submission.Persistence.Migrations
                     Type = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Stage = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     JournalId = table.Column<int>(type: "int", nullable: false),
-                    SubmittedById = table.Column<int>(type: "int", nullable: false),
-                    SubmittedOn = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    SubmittedById = table.Column<int>(type: "int", nullable: true),
+                    SubmittedOn = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -90,8 +89,7 @@ namespace Submission.Persistence.Migrations
                         name: "FK_Articles_Persons_SubmittedById",
                         column: x => x.SubmittedById,
                         principalTable: "Persons",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(

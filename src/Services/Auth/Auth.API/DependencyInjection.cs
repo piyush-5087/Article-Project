@@ -3,7 +3,9 @@ using Auth.API.Features.Persons;
 using Auth.Domain.Users;
 using Auth.Persistence;
 using Blocks.AspNetCore.Grpc;
+using Blocks.AspNetCore.Providers;
 using Blocks.Core.Extensions;
+using Blocks.Core.Security;
 using EmailService.Smtp;
 using FastEndpoints;
 using FastEndpoints.Swagger;
@@ -37,7 +39,8 @@ public static class DependenciesConfiguration
             .AddJwtAuthentication(configuration)
             .AddJwtIdentity(configuration)
             .AddAuthorization();
-
+        services.AddHttpContextAccessor();
+        services.AddScoped<IClaimsProvider, HttpContextProvider>();
         services.AddSmtpEmailService(configuration);
 
         services.AddSingleton<GrpcTypeAdaptorConfig>();

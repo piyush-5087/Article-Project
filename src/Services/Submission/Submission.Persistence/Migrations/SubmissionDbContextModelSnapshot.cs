@@ -44,10 +44,10 @@ namespace Submission.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("SubmittedById")
+                    b.Property<int?>("SubmittedById")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("SubmittedOn")
+                    b.Property<DateTime?>("SubmittedOn")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Title")
@@ -225,11 +225,8 @@ namespace Submission.Persistence.Migrations
             modelBuilder.Entity("Submission.Domain.Entities.Journal", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnOrder(0);
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Abbreviation")
                         .IsRequired()
@@ -345,9 +342,7 @@ namespace Submission.Persistence.Migrations
 
                     b.HasOne("Submission.Domain.Entities.Person", "SubmittedBy")
                         .WithMany()
-                        .HasForeignKey("SubmittedById")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("SubmittedById");
 
                     b.Navigation("Journal");
 

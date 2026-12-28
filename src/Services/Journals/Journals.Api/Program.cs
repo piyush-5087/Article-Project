@@ -26,6 +26,7 @@ var app = builder.Build();
 app
     .UseSwagger()
     .UseSwaggerUI()
+    .UseRedis()
     .UseMiddleware<GlobalExceptionMiddleware>()
     .UseHttpsRedirection()
     .UseRouting()
