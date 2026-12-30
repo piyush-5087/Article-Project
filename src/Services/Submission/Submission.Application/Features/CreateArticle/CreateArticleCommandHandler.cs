@@ -1,16 +1,22 @@
 ﻿using Articles.Abstractions;
-using Blocks.Exceptions;
-using MediatR;
-using Submission.Domain.Entities;
-using Submission.Persistence.Repositories;
-using Blocks.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
 using Articles.Abstractions.Enums;
 using Articles.Grpc.Contracts.Journals;
+using Auth.Grpc;
+using Blocks.EntityFrameworkCore;
+using Blocks.Exceptions;
+using Grpc.Core;
+using MediatR;
+using Microsoft.EntityFrameworkCore;
+using Submission.Domain.Entities;
+using Submission.Domain.ValueObjects;
+using Submission.Persistence.Repositories;
 
 namespace Submission.Application.Features.CreateArticle;
 
-internal class CreateArticleCommandHandler(Repository<Journal> _journalRepository, IJournalService _journalClient) : IRequestHandler<CreateArticleCommand, IdResponse>
+internal class CreateArticleCommandHandler(
+    Repository<Journal> _journalRepository, 
+    IJournalService _journalClient,
+    IPersonService _personClient) : IRequestHandler<CreateArticleCommand, IdResponse>
 {
   
     public async Task<IdResponse> Handle(CreateArticleCommand command, CancellationToken cancellationToken)
@@ -19,7 +25,7 @@ internal class CreateArticleCommandHandler(Repository<Journal> _journalRepositor
         if (journal is null)
             journal = await CreateJournal(command);
         var article = journal.CreateArticle(command.Title, command.ArticleType, command.Scope);
-        await AssignCurrentUserAsAuthor(article, command);
+        await AssignCurrentUserAsAuthor(article, command, cancellationToken);
         await _journalRepository.SaveChangesAsync(cancellationToken);
         return new IdResponse(article.Id);
     }
@@ -36,10 +42,28 @@ internal class CreateArticleCommandHandler(Repository<Journal> _journalRepositor
         return journal;
     }
 
-    private async Task AssignCurrentUserAsAuthor(Article article, CreateArticleCommand command)
+    private async Task AssignCurrentUserAsAuthor(Article article, CreateArticleCommand command, CancellationToken ct)
     {
         var author = await _journalRepository.Context.Authors.SingleOrDefaultAsync(t => t.UserId== command.CreatedById);
-        if(author is not null)
+        if(author is null)
+        {
+            var response = await _personClient.GetPersonByUserIdAsync(
+                new GetPersonByUserIdRequest { UserId = command.CreatedById },
+                new CallOptions(cancellationToken:ct));
+
+            var info = response.PersonInfo;
+            author = new Author
+            {
+                UserId = command.CreatedById,
+                Email = EmailAddress.Create(info.Email),
+                FirstName = info.FirstName,
+                LastName = info.LastName,
+                Title = info.Honorific,
+                Affiliation = info.ProfessionalProfile!.Affiliation
+            };
+
+            await _journalRepository.Context.Authors.AddAsync(author, ct);
+        }
             article.AssignAuthor(author, [ContributionArea.OriginalDraft], isCorrespondingAuthor: true);
 
     }

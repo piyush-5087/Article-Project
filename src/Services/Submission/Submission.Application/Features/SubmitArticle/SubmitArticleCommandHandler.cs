@@ -7,7 +7,7 @@ public class SubmitArticleCommandHandler(ArticleRepository _articleRepository)
 {
     public async Task<IdResponse> Handle(SubmitArticleCommand command, CancellationToken ct)
     {
-        var article = await _articleRepository.FindByIdOrThrowAsync(command.ArticleId);
+        var article = await _articleRepository.GetByIdOrThrowAsync(command.ArticleId, ct);
 
         article.Submit(command);
 

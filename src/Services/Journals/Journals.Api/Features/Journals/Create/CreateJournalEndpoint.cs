@@ -12,7 +12,7 @@ using Articles.Security;
 
 namespace Journals.Api.Features.Journals.Create;
 
-[Authorize(Roles = Role.EOF)]
+[Authorize(Roles = Role.EditorAdmin)]
 [HttpPost("journals")]
 [Tags("Journals")]
 public class CreateJournalEndpoint(Repository<Journal> _journalRepository,

@@ -15,7 +15,7 @@ namespace Submission.API.Endpoints
 
                 return Results.Ok(response);
             })
-                .RequireRoleAuthorization(Role.EOF, Role.REVED)
+                .RequireRoleAuthorization(Role.Editor, Role.EditorAdmin)
                 .WithName("ApproveArticles")
                 .WithTags("Articles")
                 .Produces<IdResponse>(StatusCodes.Status200OK)

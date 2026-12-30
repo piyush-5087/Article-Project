@@ -33,9 +33,8 @@ public partial class Article
     {
         var assetCount = _assets.Where(a => a.Type == type.Id).Count();
 
-        if (type.MaxAssetCount > assetCount - 1)
-            throw new DomainException($"The maximum number of files allowed for {type.Name.ToString()} was already reached.");
-
+        if (assetCount >= type.MaxAssetCount)
+            throw new DomainException($"The maximum number of files allowed for {type.Name} was already reached.");
         var asset = Asset.Create(this, type);
 
         _assets.Add(asset);
@@ -80,8 +79,10 @@ public partial class Article
 
         //if (missingMandatoryAreas.Count > 0)
         //    throw new DomainException($"Cannot submit article: Missing mandatory contribution areas: {string.Join(", ", missingMandatoryAreas)}");
-
-        SubmittedById = action.CreatedById;
+        var authorActor = Actors.FirstOrDefault(a => a.Person.UserId == action.CreatedById);
+        if (authorActor is null)
+            throw new DomainException("Only an assigned author of this article can submit it.");
+        SubmittedById = authorActor.PersonId; 
         SubmittedOn = action.CreatedOn;
         Stage = ArticleStage.Submitted;
         // todo add an ArticleSubmitted domain event

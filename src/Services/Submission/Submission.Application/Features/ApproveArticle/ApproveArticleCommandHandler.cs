@@ -15,7 +15,6 @@ public class ApproveArticleCommandHandler
     {
         var article = await _articleRepository.FindByIdOrThrowAsync(command.ArticleId);
 
-       
         if (!await IsEditorAssignedToJournal(article.JournalId, command.CreatedById))
             throw new BadRequestException($"Editor is not assigned to the article's journal ({article.JournalId})");
 

@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace Auth.API.Features.Users.CreateUser;
 
-[Authorize(Roles = Role.USERADMIN)]
+[Authorize(Roles = Role.UserAdmin)]
 [HttpPost("users")]
 public class CreateUserEndpoint(
     PersonRepository _personRepository,

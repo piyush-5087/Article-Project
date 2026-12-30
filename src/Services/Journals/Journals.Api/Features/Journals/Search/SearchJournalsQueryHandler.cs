@@ -11,7 +11,7 @@ using Journals.Api.Features.Shared;
 
 namespace Journals.Api.Features.Journals.Search;
 
-[Authorize(Roles = $"{Role.EOF},{Role.REVED}")]
+[Authorize(Roles = $"{Role.EditorAdmin},{Role.Editor}")]
 [HttpGet("journals")]
 [Tags("Journals")]
 public class SearchJournalsQueryHandler (Repository<Journal> _journalRepository, Repository<Editor> _editorRepository)

@@ -15,7 +15,7 @@ namespace Submission.API.Endpoints
                 var response = await sender.Send(command with { ArticleId = articleId });
                 return Results.Ok(response);
             })
-             .RequireRoleAuthorization(Role.AUT)
+             .RequireRoleAuthorization(Role.Author)
              .WithName("CreateAndAssignAuthor")
              .WithTags("Articles")
              .Produces<IdResponse>(StatusCodes.Status200OK)

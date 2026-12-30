@@ -1,0 +1,346 @@
+{
+  "info": {
+    "name": "Articles Microservices",
+    "description": "Starter Postman collection for Auth, Journals, Submission, Review, and ArticleHub APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    { "key": "authUrl", "value": "https://localhost:4451", "type": "string" },
+    { "key": "journalsUrl", "value": "https://localhost:4452", "type": "string" },
+    { "key": "hubUrl", "value": "http://localhost:4403", "type": "string" },
+    { "key": "submissionUrl", "value": "http://localhost:4404", "type": "string" },
+    { "key": "reviewUrl", "value": "http://localhost:4405", "type": "string" },
+    { "key": "token", "value": "", "type": "string" },
+    { "key": "articleId", "value": "1", "type": "string" },
+    { "key": "invitationToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const res = pm.response.json();",
+                  "    const jwt = res.jwtToken || res.JWTToken;",
+                  "    if (jwt) {",
+                  "        pm.collectionVariables.set('token', jwt);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@articles.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{authUrl}}/login",
+              "host": ["{{authUrl}}"],
+              "path": ["login"]
+            }
+          }
+        },
+        {
+          "name": "Create User (Requires USERADMIN)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"author1@articles.com\",\n  \"firstName\": \"Jane\",\n  \"lastName\": \"Doe\",\n  \"gender\": \"Female\",\n  \"honorific\": null,\n  \"phoneNumber\": \"+1234567890\",\n  \"companyName\": \"Tech University\",\n  \"position\": \"Researcher\",\n  \"affiliation\": \"Computer Science Dept\",\n  \"userRoles\": [\n    {\n      \"type\": \"AUT\",\n      \"startDate\": null,\n      \"expiringDate\": null\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{authUrl}}/users",
+              "host": ["{{authUrl}}"],
+              "path": ["users"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Journals",
+      "item": [
+        {
+          "name": "Create Journal (Requires EOF)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Software Engineering Journal\",\n  \"abbreviation\": \"SEJ\",\n  \"description\": \"Peer-reviewed journal for software architecture\",\n  \"issn\": \"1234-567X\",\n  \"chiefEditorId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{journalsUrl}}/journals",
+              "host": ["{{journalsUrl}}"],
+              "path": ["journals"]
+            }
+          }
+        },
+        {
+          "name": "Search Journals (Requires EOF or REVED)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{journalsUrl}}/journals?page=1&pageSize=20",
+              "host": ["{{journalsUrl}}"],
+              "path": ["journals"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "pageSize", "value": "20" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Submission",
+      "item": [
+        {
+          "name": "Create Article (Requires AUT)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const res = pm.response.json();",
+                  "    if (res.id) {",
+                  "        pm.collectionVariables.set('articleId', String(res.id));",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"journalId\": 1,\n  \"title\": \"Microservices in .NET\",\n  \"scope\": \"Clean Architecture, DDD, and Event-Driven Design\",\n  \"articleType\": 0\n}"
+            },
+            "url": {
+              "raw": "{{submissionUrl}}/api/articles",
+              "host": ["{{submissionUrl}}"],
+              "path": ["api", "articles"]
+            }
+          }
+        },
+        {
+          "name": "Create and Assign Author (Requires AUT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": null,\n  \"firstName\": \"John\",\n  \"lastName\": \"Smith\",\n  \"email\": \"coauthor@articles.com\",\n  \"title\": \"Dr.\",\n  \"affiliation\": \"MIT\",\n  \"isCorrespondingAuthor\": true,\n  \"contributionAreas\": [\"OriginalDraft\"]\n}"
+            },
+            "url": {
+              "raw": "{{submissionUrl}}/api/articles/{{articleId}}/authors",
+              "host": ["{{submissionUrl}}"],
+              "path": ["api", "articles", "{{articleId}}", "authors"]
+            }
+          }
+        },
+        {
+          "name": "Assign Existing Author (Requires AUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"authorId\": 1,\n  \"isCorrespondingAuthor\": false,\n  \"contributionAreas\": [\"OriginalDraft\"]\n}"
+            },
+            "url": {
+              "raw": "{{submissionUrl}}/api/articles/{{articleId}}/authors/1",
+              "host": ["{{submissionUrl}}"],
+              "path": ["api", "articles", "{{articleId}}", "authors", "1"]
+            }
+          }
+        },
+        {
+          "name": "Upload Manuscript PDF (Requires AUT)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "AssetType",
+                  "value": "Manuscript",
+                  "type": "text"
+                },
+                {
+                  "key": "File",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{submissionUrl}}/articles/{{articleId}}/assets/manuscript:upload",
+              "host": ["{{submissionUrl}}"],
+              "path": ["articles", "{{articleId}}", "assets", "manuscript:upload"]
+            }
+          }
+        },
+        {
+          "name": "Submit Article (Requires CORAUT)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{submissionUrl}}/articles/{{articleId}}:submit",
+              "host": ["{{submissionUrl}}"],
+              "path": ["articles", "{{articleId}}:submit"]
+            }
+          }
+        },
+        {
+          "name": "Approve Article (Requires EOF or REVED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{submissionUrl}}/api/articles/{{articleId}}:approve",
+              "host": ["{{submissionUrl}}"],
+              "path": ["api", "articles", "{{articleId}}:approve"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Review",
+      "item": [
+        {
+          "name": "Invite Reviewer (Requires REVED or EOF)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code >= 200 && pm.response.code < 300) {",
+                  "    const res = pm.response.json();",
+                  "    if (res.token) {",
+                  "        pm.collectionVariables.set('invitationToken', res.token);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": null,\n  \"email\": \"reviewer1@articles.com\",\n  \"firstName\": \"Alan\",\n  \"lastName\": \"Turing\"\n}"
+            },
+            "url": {
+              "raw": "{{reviewUrl}}/api/articles/{{articleId}}/invitations",
+              "host": ["{{reviewUrl}}"],
+              "path": ["api", "articles", "{{articleId}}", "invitations"]
+            }
+          }
+        },
+        {
+          "name": "Accept Invitation (Anonymous)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{reviewUrl}}/api/articles/{{articleId}}/invitations/{{invitationToken}}:accept",
+              "host": ["{{reviewUrl}}"],
+              "path": ["api", "articles", "{{articleId}}", "invitations", "{{invitationToken}}:accept"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. ArticleHub",
+      "item": [
+        {
+          "name": "Search Articles (GraphQL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"filter\": {},\n  \"pagination\": {\n    \"limit\": 20,\n    \"offset\": 0\n  }\n}"
+            },
+            "url": {
+              "raw": "{{hubUrl}}/articles/graphql",
+              "host": ["{{hubUrl}}"],
+              "path": ["articles", "graphql"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

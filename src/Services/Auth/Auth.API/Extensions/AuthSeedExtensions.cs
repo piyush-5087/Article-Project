@@ -35,7 +35,7 @@ public static class AuthSeedExtensions
             EmailConfirmed = true
         };
         await userManager.CreateAsync(adminUser, "Password123!");
-        await userManager.AddToRoleAsync(adminUser, Role.USERADMIN);
+        await userManager.AddToRoleAsync(adminUser, Role.UserAdmin);
 
         person.AssignUser(adminUser);
         await db.SaveChangesAsync();

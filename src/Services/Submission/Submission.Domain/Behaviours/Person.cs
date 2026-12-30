@@ -12,7 +12,7 @@ public partial  class Person
     {
         return new Person
         {
-            Id = personInfo.Id,
+            //Id = personInfo.Id,
             UserId = personInfo.Id,
             Email = EmailAddress.Create(personInfo.Email),
             FirstName = personInfo.FirstName,
