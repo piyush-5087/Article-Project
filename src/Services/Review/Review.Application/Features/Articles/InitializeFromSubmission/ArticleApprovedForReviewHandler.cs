@@ -65,7 +65,8 @@ public class ArticleApprovedForReviewHandler(
         var actors = new List<ArticleActor>();
         foreach (var actorDto in articleDto.Actors)
         {
-            var person = await _personRepository.GetByIdAsync(actorDto.Person.Id);
+            var person = _dbContext.Persons.Local.SingleOrDefault(p => p.Id == actorDto.Person.Id)
+                ?? await _personRepository.GetByIdAsync(actorDto.Person.Id);
 
             ArticleActor actor = null;
             if (actorDto.Role == UserRoleType.AUT || actorDto.Role == UserRoleType.CORAUT)

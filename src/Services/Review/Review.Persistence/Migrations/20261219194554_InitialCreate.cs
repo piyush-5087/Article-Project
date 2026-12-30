@@ -66,8 +66,7 @@ namespace Review.Persistence.Migrations
                 name: "Articles",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Id = table.Column<int>(type: "int", nullable: false),
                     Title = table.Column<string>(type: "nvarchar(256)", maxLength: 256, nullable: false),
                     Type = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Scope = table.Column<string>(type: "nvarchar(2048)", maxLength: 2048, nullable: false),

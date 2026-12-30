@@ -22,11 +22,14 @@ public class ArticleApprovedForReviewConsumer(ArticleHubDbContext _dbContext)
         }
 
         var journal = await GetOrCreateJournalAsync(articleDto, context.CancellationToken);
+        var submittedBy = await GetOrCreatePersonAsync(articleDto.SubmittedBy, context.CancellationToken);
 
         var article = articleDto.AdaptWith<Article>(article =>
         {
             article.Journal = journal;
-            article.SubmittedById = articleDto.SubmittedBy.Id;
+            article.SubmittedBy = submittedBy;
+            article.SubmittedById = submittedBy.Id;
+            article.Actors.Clear();
         });
 
         await CreateActorsAsync(articleDto, article, context.CancellationToken);
@@ -47,20 +50,29 @@ public class ArticleApprovedForReviewConsumer(ArticleHubDbContext _dbContext)
         return journal;
     }
 
-    private async Task CreateActorsAsync(ArticleDto articleDto,Article article, CancellationToken ct = default)
+    private async Task<Person> GetOrCreatePersonAsync(PersonDto personDto, CancellationToken ct = default)
+    {
+        var person = _dbContext.Persons.Local.SingleOrDefault(p => p.Id == personDto.Id)
+            ?? await _dbContext.Persons.SingleOrDefaultAsync(p => p.Id == personDto.Id, ct);
+        if (person == null)
+        {
+            person = personDto.Adapt<Person>();
+            _dbContext.Persons.Add(person);
+        }
+
+        return person;
+    }
+
+    private async Task CreateActorsAsync(ArticleDto articleDto, Article article, CancellationToken ct = default)
     {
         foreach (var actorDto in articleDto.Actors)
         {
-            var person = await _dbContext.Persons.SingleOrDefaultAsync(p => p.Id == actorDto.Person.Id, ct);
-            if (person == null)
-            {
-                person = actorDto.Person.Adapt<Person>();
-                _dbContext.Persons.Add(person);
-            }
+            var person = await GetOrCreatePersonAsync(actorDto.Person, ct);
 
             article.Actors.Add(new ArticleActor
             {
                 ArticleId = article.Id,
+                Person = person,
                 PersonId = person.Id,
                 Role = actorDto.Role
             });

@@ -7,6 +7,8 @@ namespace Review.Persistence.EntityConfigurations;
 
 internal class ArticleEntityConfiguration : EntityConfiguration<Article>
 {
+    protected override bool HasGeneratedId => false;
+
     public override void Configure(EntityTypeBuilder<Article> builder)
     {
         base.Configure(builder);

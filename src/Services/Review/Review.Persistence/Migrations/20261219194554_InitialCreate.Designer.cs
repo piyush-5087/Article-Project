@@ -29,11 +29,8 @@ namespace Review.Persistence.Migrations
             modelBuilder.Entity("Review.Domain.Articles.Article", b =>
                 {
                     b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("int")
                         .HasColumnOrder(0);
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("JournalId")
                         .HasColumnType("int");
