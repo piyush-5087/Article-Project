@@ -1,4 +1,4 @@
-﻿using Blocks.EntityFramework.EntityConfigurations;
+﻿using Blocks.EntityFrameworkCore.EntityConfigurations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Submission.Domain.Entities;
@@ -25,7 +25,7 @@ namespace Submission.Persistence.EntityConfigurations
             builder.Property(e => e.UserId).IsRequired(false);
 
             builder.ComplexProperty(
-                o => o.EmailAddress, builder =>
+                o => o.Email, builder =>
                 {
                     builder.Property(n => n.Value)
                     .HasColumnName(builder.Metadata.PropertyInfo!.Name)

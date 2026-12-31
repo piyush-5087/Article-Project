@@ -1,23 +1,15 @@
-﻿using Articles.Abstractions.Enums;
-using Auth.Domain.User.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Articles.Abstractions;
+using Articles.Abstractions.Enums;
+
 
 namespace Auth.Domain.Users;
 
-public interface IUserCreationInfo
+
+public interface IUserCreationInfo: IPersonCreationInfo
 {
-    string? Affiliation { get;}
-    string? CompanyName { get;}
-    string Email { get;}
-    string FirstName { get;}
-    Gender Gender { get;}
-    Honorific? Honorific { get;}
-    string LastName { get;}
+    
     string? PhoneNumber { get;}
-    string? PictureUrl { get;}
-    string? Position { get;}
+
     IReadOnlyList<IUserRole> UserRoles { get;}
 }
 

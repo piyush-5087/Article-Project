@@ -1,0 +1,108 @@
+services:
+  auth-api:
+    image: ${DOCKER_REGISTRY-}authapi
+    restart: on-failure
+    depends_on:
+      - sqlserver
+      - rabbitmq
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: Auth.API
+        PROJECT_PATH: Services/Auth/Auth.API
+
+  journals-api:
+    image: ${DOCKER_REGISTRY-}journals-api
+    restart: on-failure
+    depends_on:
+      - journals-redisdb
+      - rabbitmq
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: Journals.Api
+        PROJECT_PATH: Services/Journals/Journals.Api
+
+  articleHub-api:
+    image: ${DOCKER_REGISTRY-}articlehub-api
+    restart: on-failure
+    depends_on:
+      - postgres
+      - articlehub-hasura
+      - rabbitmq
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: ArticleHub.API
+        PROJECT_PATH: Services/ArticleHub/ArticleHub.API
+
+  submission-api:
+    image: ${DOCKER_REGISTRY-}submission-api
+    restart: on-failure
+    depends_on:
+      - sqlserver
+      - rabbitmq
+      - mongo-gridfs
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: Submission.API
+        PROJECT_PATH: Services/Submission/Submission.API
+
+  review-api:
+    image: ${DOCKER_REGISTRY-}review-api
+    restart: on-failure
+    depends_on:
+      - sqlserver
+      - rabbitmq
+      - mongo-gridfs
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_NAME: Review.API
+        PROJECT_PATH: Services/Review/Review.API
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    volumes:
+      - sqlserver_data:/var/opt/mssql
+
+  journals-redisdb:
+    image: redis/redis-stack
+    volumes:
+      - journals_redis_data:/data
+
+  postgres:
+    image: postgres
+    volumes:
+      - articlehub_data:/var/lib/postgresql
+
+  articlehub-hasura:
+    image: hasura/graphql-engine
+    depends_on:
+      - postgres
+
+  rabbitmq:
+    image: "rabbitmq:management"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+
+  mongo-gridfs:
+    image: mongo:6.0
+    volumes:
+      - mongo_gridfs_data:/data/db
+
+  mailpit:
+    image: axllent/mailpit:latest
+
+volumes:
+  sqlserver_data:
+  journals_redis_data:
+  articlehub_data:
+  rabbitmq_data:
+  mongo_gridfs_data:

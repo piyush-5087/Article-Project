@@ -1,5 +1,6 @@
 ﻿using Articles.Abstractions.Enums;
 using Blocks.Domain;
+using Submission.Domain.Events;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -13,7 +14,7 @@ public partial class Article
         var role = isCorrespondingAuthor ? UserRoleType.CORAUT : UserRoleType.AUT;
 
         if (Actors.Exists(a => a.PersonId == author.Id && a.Role == role))
-            throw new DomainException($"Author {author.EmailAddress} is already assigned to the article.");
+            throw new DomainException($"Author {author.Email} is already assigned to the article.");
 
 
         Actors.Add(new ArticleAuthor()
@@ -32,9 +33,8 @@ public partial class Article
     {
         var assetCount = _assets.Where(a => a.Type == type.Id).Count();
 
-        if (type.MaxAssetCount > assetCount - 1)
-            throw new DomainException($"The maximum number of files allowed for {type.Name.ToString()} was already reached.");
-
+        if (assetCount >= type.MaxAssetCount)
+            throw new DomainException($"The maximum number of files allowed for {type.Name} was already reached.");
         var asset = Asset.Create(this, type);
 
         _assets.Add(asset);
@@ -54,4 +54,40 @@ public partial class Article
 
         return asset;
     }
+
+    public void Approve(Person editor)
+    {
+        Actors.Add(new ArticleActor
+        {
+            Person = editor,
+            Role = UserRoleType.REVED
+        });
+
+        AddDomainEvent(new ArticleApproved(this));
+    }
+
+    public void Submit(IArticleAction<ArticleActionType> action)
+    {
+        // check if all mandatory contribution areas are covered
+        //var contributionAreas = _actors.OfType<ArticleAuthor>()
+        //    .SelectMany(author => author.ContributionAreas)
+        //    .ToHashSet();
+
+        //var missingMandatoryAreas = ContributionAreaCategories.MandatoryAreas
+        //    .Except(contributionAreas)
+        //    .ToList();
+
+        //if (missingMandatoryAreas.Count > 0)
+        //    throw new DomainException($"Cannot submit article: Missing mandatory contribution areas: {string.Join(", ", missingMandatoryAreas)}");
+        var authorActor = Actors.FirstOrDefault(a => a.Person.UserId == action.CreatedById);
+        if (authorActor is null)
+            throw new DomainException("Only an assigned author of this article can submit it.");
+        SubmittedById = authorActor.PersonId; 
+        SubmittedOn = action.CreatedOn;
+        Stage = ArticleStage.Submitted;
+        // todo add an ArticleSubmitted domain event
+        //SetStage(ArticleStage.Submitted, action);
+    }
+
+   
 }

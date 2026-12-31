@@ -1,11 +1,12 @@
-﻿using System;
+﻿using FileStorage.Contracts;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace FileStorage.MongoGridFS;
 
-public class MongoGridFsFileStorageOptions
+public class MongoGridFsFileStorageOptions:IFileStorageOptions
 {
     public string ConnectionStringName { get; init; } = default!;
     [Required]

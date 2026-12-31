@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using System.Security.Claims;
 
 namespace Blocks.AspNetCore.Extensions;
 
@@ -15,4 +16,27 @@ public static class Extensions
 
         return uriBuilder.Uri.AbsoluteUri;
     }
+
+    public static string GetClientIpAddress(this HttpContext context)
+    {
+        var forwardedFor = context.Request.Headers["X-Forwarded-For"].FirstOrDefault();
+        if (!string.IsNullOrWhiteSpace(forwardedFor))
+        {
+            // in case of multiple addresses take first one
+            return forwardedFor.Split(',')[0].Trim();
+
+
+        }
+
+        return context.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+    }
+
+
+    public static string? GetClaimValue(this IHttpContextAccessor httpContextAccessor, string claimName)
+    {
+        var user = httpContextAccessor.HttpContext?.User;
+        return user?.FindFirstValue(claimName);
+    }
+
+
 }

@@ -1,8 +1,6 @@
 ﻿using EmailService.Contracts;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Options;
-using MimeKit;
-using System.ComponentModel.DataAnnotations;
 
 namespace EmailService.Smtp
 {

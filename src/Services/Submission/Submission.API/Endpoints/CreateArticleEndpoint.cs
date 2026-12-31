@@ -1,4 +1,5 @@
-﻿using Articles.Abstractions.Enums;
+﻿
+using Articles.Security;
 using MediatR;
 using Submission.Application.Features.CreateArticle;
 
@@ -14,7 +15,7 @@ public static class CreateArticleEndpoint
             return Results.Created($"api/articles/{response.Id}", response);
         })
         
-        .RequireAuthorization(policy => policy.RequireRole(Role.AUT))
+        .RequireAuthorization(policy => policy.RequireRole(Role.Author))
         .WithName("CreateArticle")
         .WithTags("Articles")
         .Produces(StatusCodes.Status201Created)

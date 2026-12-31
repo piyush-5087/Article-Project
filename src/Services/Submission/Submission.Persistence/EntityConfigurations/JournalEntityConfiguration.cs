@@ -1,4 +1,4 @@
-﻿using Blocks.EntityFramework.EntityConfigurations;
+﻿using Blocks.EntityFrameworkCore.EntityConfigurations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Submission.Domain.Entities;
@@ -7,6 +7,7 @@ namespace Submission.Persistence.EntityConfigurations;
 
 internal class JournalEntityConfiguration : EntityConfiguration<Journal>
 {
+    protected override bool HasGeneratedId => false;
     public override void Configure(EntityTypeBuilder<Journal> builder)
     {
        base.Configure(builder);

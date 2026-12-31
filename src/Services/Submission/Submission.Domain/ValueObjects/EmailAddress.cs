@@ -22,6 +22,6 @@ public class EmailAddress : StringValueObject
     private static bool IsValidEmail(string email)
     {
         const string emailRegex = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
-        return Regex.IsMatch(emailRegex, email, RegexOptions.IgnoreCase);
+        return Regex.IsMatch(email, emailRegex, RegexOptions.IgnoreCase);
     }
 }

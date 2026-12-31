@@ -7,6 +7,17 @@
   </PropertyGroup>
 
     <ItemGroup>
-        <FrameworkReference Include="Microsoft.AspNetCore.App"/>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Grpc.Net.Client" Version="2.84.0" />
+      <PackageReference Include="protobuf-net.Grpc" Version="1.3.14" />
+      <PackageReference Include="Swashbuckle.AspNetCore" Version="10.3.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Modules\EmailService\EmailService.Smtp\EmailService.Smtp.csproj" />
+      <ProjectReference Include="..\Blocks.Domain\Blocks.Domain.csproj" />
     </ItemGroup>
 </Project>

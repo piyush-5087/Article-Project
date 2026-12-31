@@ -1,9 +1,14 @@
+using Blocks.AspNetCore.Filters;
+using Blocks.AspNetCore.Middlewares;
+using Blocks.EntityFrameworkCore;
 using Submission.API;
 using Submission.API.Endpoints;
 using Submission.Application;
 using Submission.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.ConfigureApiOptions(builder.Configuration);
 #region add services
 
 builder.Services
@@ -18,10 +23,14 @@ var app = builder.Build();
 
 app.UseSwagger()
     .UseSwaggerUI()
-    .UseRouting();
+    .UseMiddleware<GlobalExceptionMiddleware>()
+    .UseRouting()
+    .UseAuthentication()
+    .UseAuthorization();
 
 app.MapAllEndpoints();
-
+app.MapGroup("/api").AddEndpointFilter<AssignUserIdFilter>();
+app.Migrate<SubmissionDbContext>();
 //todo migrate - create the first migration
 
 

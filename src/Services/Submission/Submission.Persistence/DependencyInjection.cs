@@ -1,6 +1,9 @@
 ﻿
 using Articles.Abstractions.Enums;
-using Blocks.EntityFramework;
+using Blocks.EntityFrameworkCore;
+using Blocks.EntityFrameworkCore.Interceptors;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Submission.Domain.Entities;
@@ -14,17 +17,20 @@ public static class DependencyInjection
     public static IServiceCollection AddPersistenceServices(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("Database");
+        services.AddScoped<ISaveChangesInterceptor, DispatchDomainEventsInterceptor>();
 
         services.AddDbContext<SubmissionDbContext> ((provider, options) =>
         {
-
+            options.UseSqlServer(connectionString);
+            options.AddInterceptors(provider.GetServices<ISaveChangesInterceptor>());
         });
 
         services.AddScoped(typeof(Repository<>));
-
+        services.AddScoped<CachedRepository<SubmissionDbContext, AssetTypeDefinition, AssetType>>(
+    provider => provider.GetRequiredService<AssetTypeRepository>());
         services.AddScoped(typeof(ArticleRepository));
         services.AddScoped< AssetTypeRepository > ();
-
+        services.AddScoped<PersonRepository>();
         return services;
     }
 }

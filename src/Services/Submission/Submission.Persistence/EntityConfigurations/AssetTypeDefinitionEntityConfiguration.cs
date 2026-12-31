@@ -1,5 +1,5 @@
 ﻿using Blocks.Core.Constraints;
-using Blocks.EntityFramework;
+using Blocks.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Submission.Domain.Entities;
@@ -24,7 +24,7 @@ internal class AssetTypeDefinitionEntityConfiguration : IEntityTypeConfiguration
 
         builder.ComplexProperty(e => e.AllowedFileExtensions, builder =>
         {
-            var convertor = BuilderExtensions.BuildJsonListConvertor<string>();
+            var convertor = BuilderExtensions.BuildJsonReadOnlyListConvertor<string>();
             builder.Property(e => e.Extensions)
             .HasConversion(convertor)
             .HasColumnName(builder.Metadata.PropertyInfo!.Name)

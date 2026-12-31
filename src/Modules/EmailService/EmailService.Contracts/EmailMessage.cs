@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace EmailService.Contracts;
+﻿namespace EmailService.Contracts;
 
 public enum ContentType
 {

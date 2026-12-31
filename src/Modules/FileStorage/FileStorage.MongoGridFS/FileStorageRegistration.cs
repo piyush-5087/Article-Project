@@ -2,6 +2,7 @@
 using FileStorage.Contracts;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using MongoDB.Driver.GridFS;
 using System;
@@ -12,7 +13,7 @@ namespace FileStorage.MongoGridFS;
 
 public static class FileStorageRegistration
 {
-    public static IServiceCollection AddMongoFileStorage(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddMongoFileStorageAsSingleton(this IServiceCollection services, IConfiguration configuration)
     {
 
         services.AddAndValidateOptions<MongoGridFsFileStorageOptions>(configuration);
@@ -43,6 +44,36 @@ public static class FileStorageRegistration
         });
 
         services.AddSingleton<IFileService, FileService>();
+
+        return services;
+    }
+
+
+    public static IServiceCollection AddMongoFileStorageAsScoped<TOptions>(this IServiceCollection services, IConfiguration config)
+    where TOptions : MongoGridFsFileStorageOptions
+    {
+        services.AddAndValidateOptions<TOptions>(config);
+
+        services.AddScoped<IFileService<TOptions>>(sp =>
+        {
+            var options = sp.GetRequiredService<IOptions<TOptions>>();
+            var optValue = options.Value;
+            var client = new MongoClient(config.GetConnectionStringOrThrow(optValue.ConnectionStringName));
+            var db = client.GetDatabase(optValue.DatabaseName);
+
+            var bucket = new GridFSBucket(db, new GridFSBucketOptions
+            {
+                BucketName = optValue.BucketName,
+                ChunkSizeBytes = optValue.ChunkSizeBytes,
+                WriteConcern = WriteConcern.WMajority,
+                ReadPreference = ReadPreference.Primary
+            });
+
+            return new FileService<TOptions>(bucket, options);
+
+
+
+        });
 
         return services;
     }

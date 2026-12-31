@@ -11,6 +11,7 @@ public enum ArticleActionType
     AssignAuthor,
     Upload,
     Submit,
-    Approve,
-    Reject
+    ApproveDraft,
+    Reject,
+    SubmitDraft
 }

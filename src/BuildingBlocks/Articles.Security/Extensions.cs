@@ -14,6 +14,6 @@ namespace Articles.Security
 
         public static TBuilder RequireRoleAuthorization<TBuilder>(this TBuilder builder, params UserRoleType[] roles)
             where TBuilder : IEndpointConventionBuilder
-            => builder.RequireAuthorization(policy => policy.RequireRole(string.Join(",",roles)));
+            => builder.RequireAuthorization(policy => policy.RequireRole(roles.Select(r => r.ToString()).ToArray()));
     }
 }

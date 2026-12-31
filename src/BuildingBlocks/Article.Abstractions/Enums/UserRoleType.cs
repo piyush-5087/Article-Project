@@ -14,17 +14,17 @@ public enum UserRoleType
 
     // Submission : 11-19
     [Description("Author")]
-    AUT = 2,
+    AUT = 11,
     [Description("Corresponding Author")]
-    CORAUT = 3,
-    ADMIN=4
+    CORAUT = 12,
+
+    [Description("Review Editor")]
+    REVED = 21,
+    [Description("Reviewer")]
+    REV = 22,
+
+    [Description("User admin")]
+    USERADMIN=4
 
 }
 
-public static class Role
-{
-    public const string EOF = nameof(UserRoleType.EOF);
-    public const string AUT = nameof(UserRoleType.AUT);
-    public const string CORAUT = nameof(UserRoleType.CORAUT);
-    public const string UserAdmin = nameof(UserRoleType.ADMIN);
-}

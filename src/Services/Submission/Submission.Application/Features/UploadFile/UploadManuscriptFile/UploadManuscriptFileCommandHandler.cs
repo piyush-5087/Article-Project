@@ -1,4 +1,4 @@
-﻿using Blocks.EntityFramework;
+﻿using Blocks.EntityFrameworkCore;
 using FileStorage.Contracts;
 using FileStorage.MongoGridFS;
 using Submission.Persistence;
@@ -33,9 +33,17 @@ public class UploadManuscriptFileCommandHandler
                     {"entity", nameof(Asset)},
                     {"entityId", asset.Id.ToString()}
                 }, cancellationToken);
-        asset.CreateFile(uploadResponse,assetType);
-        // todo : upload the file
-        await _articleRepository.SaveChangesAsync(cancellationToken);
+        try
+        {
+            asset.CreateFile(uploadResponse, assetType);
+            // todo : upload the file
+            await _articleRepository.SaveChangesAsync(cancellationToken);
+        }
+        catch (Exception)
+        {
+            await _fileService.TryDeleteAsync(uploadResponse.FileId);
+            throw;
+        }
         return new IdResponse(asset.Id);
     }
 }

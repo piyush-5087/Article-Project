@@ -21,15 +21,15 @@ internal class FileEntityConfiguration
         builder.ComplexProperty(o => o.Extension, complexBuilder =>
         {
             complexBuilder.Property(n => n.Value)
-            .HasColumnName($"{builder.Metadata.ClrType.Name}_{builder.Metadata.PropertyInfo!.Name}")
+            .HasColumnName($"{builder.Metadata.ClrType.Name}_{complexBuilder.Metadata.PropertyInfo!.Name}")
             .HasMaxLength(MaxLength.C8);
         });
 
         builder.ComplexProperty(o => o.Name, complexBuilder =>
         {
-            complexBuilder.Property (n => n.Value)
-            .HasColumnName($"{builder.Metadata.ClrType.Name}_{builder.Metadata.PropertyInfo!.Name}")
-            .HasMaxLength (MaxLength.C64)
+            complexBuilder.Property(n => n.Value)
+            .HasColumnName($"{builder.Metadata.ClrType.Name}_{complexBuilder.Metadata.PropertyInfo!.Name}")
+            .HasMaxLength(MaxLength.C64)
             .HasComment("Final name of the file after renaming.");
         });
     }

@@ -10,6 +10,8 @@
             CreateAndAssignAuthorEndpoint.Map(app);
             UploadManuscriptFileEndpoint.Map(app);
             //UploadSupplementaryMaterialsEndpoint.Map(app);
+            ApproveArticleEndpoint.Map(app);
+            SubmitArticleEndpoint.Map(app);
             return app;
         }
     }
