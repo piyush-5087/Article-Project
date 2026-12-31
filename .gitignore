@@ -1,5 +1,46 @@
-﻿################################################################################
-# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
-################################################################################
+## Build outputs and artifacts
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Ll]og/
+[Ll]ogs/
+*.binlog
 
-/.vs/CopilotSnapshots/811ADB48431CE443B0E85026EB202A39
+## User-specific, cache, and temporary files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+.idea/
+.vscode/*
+!.vscode/settings.json
+.fleet/
+.history/
+.localhistory/
+
+## NuGet Packages
+*.nupkg
+*.snupkg
+packages/
+
+## Environment variables and local secrets
+.env
+.env.*
+appsettings.Development.json
+usersecrets.json
+
+## Test results and code coverage
+[Tt]est[Rr]esult*/
+*.VisualState.xml
+TestResult.xml
+testResults.xml
+CodeCoverage/
+
+## Operating System Metadata
+.DS_Store
+Thumbs.db
